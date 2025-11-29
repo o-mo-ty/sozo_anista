@@ -91,7 +91,6 @@
   - `project_id`: プロジェクトID（外部キー）
   - `phase_number`: フェーズ番号 (1-7)
   - `deadline`: 完了予定日 (期限)
-  - `status`: ステータス (e.g., 'pending', 'in_progress', 'completed')
 
 - **scenarios** (シナリオ案):
   - `id`: シナリオID
