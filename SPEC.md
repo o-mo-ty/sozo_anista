@@ -95,6 +95,23 @@
   - `phase_number`: フェーズ番号 (1-7)
   - `deadline`: 完了予定日 (期限)
 
+- **hearings** (ヒアリングシート):
+  - `id`: ID
+  - `project_id`: プロジェクトID（外部キー）
+  - `responses`: ヒアリング回答データ (JSONB)
+    - **1. プロジェクト概要**: `title` (タイトル), `purpose` (目的), `aspectRatio` (アスペクト比), `targetAge` (ターゲット年齢), `targetGender` (ターゲット性別), `viewingHabit` (視聴習慣), `device` (デバイス), `length` (尺)
+    - **2. コンセプト**: `message` (メッセージ), `keywords` (キーワード), `hook` (フック), `emotionFlow` (感情推移), `finalEmotion` (読後感), `climaxMessage` (クライマックス), `conceptNotes` (備考)
+    - **3. 参考・競合**: `referenceUrls` (参考URL), `avoidExpressions` (NG表現), `differentiation` (差別化), `usp` (強み)
+    - **4. ビジュアル**: `animationStyle` (スタイル), `characterDesign` (キャラデザ), `brandColor` (ブランド色), `speed` (速度感), `narration` (ナレーション), `voiceTone` (声のトーン), `subtitles` (字幕), `bgm` (BGM), `sfx` (効果音), `forbiddenVisuals` (NGビジュアル)
+    - **5. プラットフォーム**: `platform` (媒体), `postStrategy` (投稿戦略), `hashtagStrategy` (ハッシュタグ), `postTime` (投稿時間), `platformOptimization` (最適化)
+    - **6. 視聴者行動**: `action` (アクション), `commentReaction` (コメント反応), `linkGuidance` (誘導), `cta` (CTA)
+    - **7. ブランディング**: `logoUsage` (ロゴ使用), `characterUsage` (キャラ使用), `trademarkNotes` (商標), `secondaryUse` (二次利用)
+    - **8. 制作・納期**: `budget` (予算), `deadline` (納期), `revisionLimit` (修正回数), `checkTiming` (確認タイミング), `format` (納品形式), `assets` (追加素材)
+    - **9. AI・権利**: `aiDisclosure` (AI開示), `dataConstraints` (データ制約), `ownership` (権利帰属), `compliance` (コンプライアンス)
+    - **10. その他**: `otherNotes` (その他備考), `expectations` (期待値)
+  - `status`: ステータス ('draft', 'completed')
+  - `updated_at`: 更新日時
+
 - **scenarios** (シナリオ案):
   - `id`: シナリオID
   - `project_id`: プロジェクトID（外部キー）
