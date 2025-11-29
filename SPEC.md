@@ -73,39 +73,39 @@
 ## 5. データモデル (Supabase Schema Draft)
 
 - **profiles** (ユーザー情報):
-  - `id`: ユーザーID (UUID)
-  - `email`: メールアドレス
-  - `role`: 役割 ('pm': 制作進行, 'creator': クリエイター, 'client': クライアント)
-  - `full_name`: 氏名
-  - `company_name`: 会社名
-  - `created_at`: 作成日時
-  - `updated_at`: 更新日時
+  - `id`: UUID (Primary Key)
+  - `email`: TEXT (Unique)
+  - `role`: TEXT ('pm' | 'creator' | 'client')
+  - `full_name`: TEXT
+  - `company_name`: TEXT
+  - `created_at`: TIMESTAMP WITH TIME ZONE
+  - `updated_at`: TIMESTAMP WITH TIME ZONE
 
 - **projects** (プロジェクト基本情報):
-  - `id`: プロジェクトID
-  - `description`: プロジェクト概要
-  - `current_phase`: 現在の進行フェーズ (1-7)
-  - `created_at`: 作成日時
-  - `updated_at`: 更新日時
+  - `id`: UUID (Primary Key)
+  - `description`: TEXT
+  - `current_phase`: INTEGER (1-7)
+  - `created_at`: TIMESTAMP WITH TIME ZONE
+  - `updated_at`: TIMESTAMP WITH TIME ZONE
 
 - **project_members** (プロジェクトメンバー - 複数ユーザー管理):
-  - `id`: ID
-  - `project_id`: プロジェクトID（外部キー）
-  - `user_id`: ユーザーID (profiles.id 外部キー)
-  - `created_at`: 作成日時
+  - `id`: UUID (Primary Key)
+  - `project_id`: UUID (Foreign Key -> projects.id)
+  - `user_id`: UUID (Foreign Key -> profiles.id)
+  - `created_at`: TIMESTAMP WITH TIME ZONE
 
 - **project_phases** (フェーズ管理・期限):
-  - `id`: ID
-  - `project_id`: プロジェクトID（外部キー）
-  - `phase_number`: フェーズ番号 (1-7)
-  - `deadline`: 完了予定日 (期限)
-  - `created_at`: 作成日時
-  - `updated_at`: 更新日時
+  - `id`: UUID (Primary Key)
+  - `project_id`: UUID (Foreign Key -> projects.id)
+  - `phase_number`: INTEGER (1-7)
+  - `deadline`: TIMESTAMP WITH TIME ZONE
+  - `created_at`: TIMESTAMP WITH TIME ZONE
+  - `updated_at`: TIMESTAMP WITH TIME ZONE
 
 - **hearings** (ヒアリングシート):
-  - `id`: ID
-  - `project_id`: プロジェクトID（外部キー）
-  - `responses`: ヒアリング回答データ (JSONB)
+  - `id`: UUID (Primary Key)
+  - `project_id`: UUID (Foreign Key -> projects.id)
+  - `responses`: JSONB
     - **1. プロジェクト概要**: `title` (タイトル), `purpose` (目的), `aspectRatio` (アスペクト比), `targetAge` (ターゲット年齢), `targetGender` (ターゲット性別), `viewingHabit` (視聴習慣), `device` (デバイス), `length` (尺)
     - **2. コンセプト**: `message` (メッセージ), `keywords` (キーワード), `hook` (フック), `emotionFlow` (感情推移), `finalEmotion` (読後感), `climaxMessage` (クライマックス), `conceptNotes` (備考)
     - **3. 参考・競合**: `referenceUrls` (参考URL), `avoidExpressions` (NG表現), `differentiation` (差別化), `usp` (強み)
@@ -116,38 +116,38 @@
     - **8. 制作・納期**: `budget` (予算), `deadline` (納期), `revisionLimit` (修正回数), `checkTiming` (確認タイミング), `format` (納品形式), `assets` (追加素材)
     - **9. AI・権利**: `aiDisclosure` (AI開示), `dataConstraints` (データ制約), `ownership` (権利帰属), `compliance` (コンプライアンス)
     - **10. その他**: `otherNotes` (その他備考), `expectations` (期待値)
-  - `status`: ステータス ('draft', 'completed')
-  - `updated_at`: 更新日時
-  - `created_at`: 作成日時
+  - `status`: TEXT ('draft' | 'completed')
+  - `updated_at`: TIMESTAMP WITH TIME ZONE
+  - `created_at`: TIMESTAMP WITH TIME ZONE
 
 - **scenarios** (シナリオ案):
-  - `id`: シナリオID
-  - `project_id`: プロジェクトID（外部キー）
-  - `option_a`: シナリオ案Aの内容
-  - `option_b`: シナリオ案Bの内容
-  - `option_c`: シナリオ案Cの内容
-  - `selected_option`: 採用された案 ('A', 'B', 'C')
-  - `created_at`: 作成日時
-  - `updated_at`: 更新日時
+  - `id`: UUID (Primary Key)
+  - `project_id`: UUID (Foreign Key -> projects.id)
+  - `option_a`: TEXT
+  - `option_b`: TEXT
+  - `option_c`: TEXT
+  - `selected_option`: TEXT ('A' | 'B' | 'C')
+  - `created_at`: TIMESTAMP WITH TIME ZONE
+  - `updated_at`: TIMESTAMP WITH TIME ZONE
 
 - **scenes** (シーン詳細 - 字コンテ/ビデオコンテ):
-  - `id`: シーンID
-  - `project_id`: プロジェクトID（外部キー）
-  - `scene_no`: シーン番号
-  - `action`: ト書き（アクション・映像の動き）
-  - `dialogue`: セリフ（ナレーション）
-  - `duration`: 秒数
-  - `created_at`: 作成日時
-  - `updated_at`: 更新日時
+  - `id`: UUID (Primary Key)
+  - `project_id`: UUID (Foreign Key -> projects.id)
+  - `scene_no`: INTEGER
+  - `action`: TEXT
+  - `dialogue`: TEXT
+  - `duration`: INTEGER (seconds)
+  - `created_at`: TIMESTAMP WITH TIME ZONE
+  - `updated_at`: TIMESTAMP WITH TIME ZONE
 
 - **approvals** (承認履歴):
-  - `id`: 承認ID
-  - `project_id`: プロジェクトID（外部キー）
-  - `phase_number`: 承認されたフェーズ番号
-  - `approved_at`: 承認日時
-  - `memo`: 承認時のコメント・メモ
-  - `approved_by`: 承認者ID
-  - `created_at`: 作成日時
+  - `id`: UUID (Primary Key)
+  - `project_id`: UUID (Foreign Key -> projects.id)
+  - `phase_number`: INTEGER
+  - `approved_at`: TIMESTAMP WITH TIME ZONE
+  - `memo`: TEXT
+  - `approved_by`: UUID (Foreign Key -> profiles.id)
+  - `created_at`: TIMESTAMP WITH TIME ZONE
 
 ## 6. 外部システム連携
 - **OpenAI API:** シナリオ・字コンテ生成。
