@@ -16,8 +16,10 @@ import {
     Home,
     PanelLeftClose,
     PanelLeftOpen,
+    UserCircle,
     Users,
 } from 'lucide-react'
+import { Logo } from '@/components/logo'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
@@ -43,7 +45,7 @@ export function Sidebar({ className }: SidebarProps) {
                 <div className="px-3 py-2 flex-1">
                     <div className={cn("flex items-center mb-8 transition-all duration-300", isCollapsed ? "justify-center px-0" : "gap-3 px-4")}>
                         <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 border border-white/10 shrink-0">
-                            <Sparkles className="h-5 w-5 text-white fill-white/20" />
+                            <Logo className="h-5 w-5 text-white" />
                         </div>
                         {!isCollapsed && (
                             <div className="flex flex-col overflow-hidden whitespace-nowrap">

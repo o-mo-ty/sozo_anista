@@ -1,7 +1,8 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { ArrowLeft, Sparkles, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ExternalLink } from 'lucide-react'
+import { Logo } from '@/components/logo'
 import Link from 'next/link'
 
 export default function CompanyPage() {
@@ -12,7 +13,7 @@ export default function CompanyPage() {
                 <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                         <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 border border-white/10">
-                            <Sparkles className="h-4 w-4 text-white fill-white/20" />
+                            <Logo className="h-4 w-4" />
                         </div>
                         <span className="font-bold text-white tracking-tight">SOZO Anime Studio</span>
                     </div>

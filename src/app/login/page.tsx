@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Sparkles, ArrowRight, Mail, ArrowLeft, Loader2, CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
+import { Logo } from '@/components/logo'
 
 export default function LoginPage() {
     const [step, setStep] = useState<'email' | 'otp'>('email')
@@ -81,8 +82,8 @@ export default function LoginPage() {
             <div className="w-full max-w-md relative z-10">
                 {/* Logo Area */}
                 <div className="text-center mb-8">
-                    <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 shadow-2xl shadow-indigo-500/20 mb-6 border border-white/10">
-                        <Sparkles className="h-8 w-8 text-white fill-white/20" />
+                    <div className="inline-flex items-center justify-center h-16 w-16 rounded-2xl bg-zinc-900 border border-white/10 shadow-2xl shadow-indigo-500/20 mb-6">
+                        <Logo className="h-8 w-8" />
                     </div>
                     <h1 className="text-3xl font-bold text-white tracking-tight mb-2">
                         SOZO Anime Studio
