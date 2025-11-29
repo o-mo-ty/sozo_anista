@@ -81,10 +81,14 @@
 
 - **projects** (プロジェクト基本情報):
   - `id`: プロジェクトID
-  - `client_name`: クライアント担当者名
-  - `client_email`: クライアント連絡先メールアドレス
   - `description`: プロジェクト概要
   - `current_phase`: 現在の進行フェーズ (1-7)
+
+- **project_members** (プロジェクトメンバー - 複数ユーザー管理):
+  - `id`: ID
+  - `project_id`: プロジェクトID（外部キー）
+  - `user_id`: ユーザーID (profiles.id 外部キー)
+  - `role`: プロジェクト内での役割 (e.g., 'main_client', 'sub_client')
 
 - **project_phases** (フェーズ管理・期限):
   - `id`: ID
