@@ -6,11 +6,11 @@
 
 ## 2. ユーザー役割 (Roles)
 
-### A. Production Team (自社)
-- **Sales/PM:** プロジェクト立ち上げ、ヒアリング管理、シナリオ提示、進行管理。
+### A. Production Team (自社) - DB Role: `production`
+- **Sales/PM:** プロジェクト立ち上げ、ヒアリング管理、シナリオ提示、進行管理、ユーザー管理。
 - **Creator:** 字コンテ作成、ビデオコンテ制作、動画生成、修正対応。
 
-### B. Client (外部)
+### B. Client (外部) - DB Role: `client`
 - **Reviewer:** 提案（シナリオ・コンテ・動画）の確認、フィードバック、承認（認証フラグ）。
 
 ## 3. 制作ワークフロー (Detailed Flow)
@@ -72,8 +72,10 @@
 
 ## 5. データモデル (Supabase Schema Draft)
 
+- **profiles** (New):
+  - `id`, `email`, `role` ('production' | 'client'), `full_name`, `company_name`, `avatar_url`
 - **projects**:
-  - `id`, `client_name`, `sales_rep`, `pm_name`, `current_phase` (1-7)
+  - `id`, `client_name`, `client_email`, `sales_rep`, `pm_name`, `current_phase` (1-7)
 - **scenarios**:
   - `id`, `project_id`, `option_a`, `option_b`, `option_c`, `selected_option`
 - **scenes**:
@@ -118,31 +120,46 @@
 - ボタンのホバー、クリック時のフィードバックを徹底する。
 - ページ遷移やタブ切り替えには `framer-motion` を使用し、シームレスな体験を提供する。
 
+### F. Branding (Logo)
+- **Geometric Play Frame:**
+  - 「四角いフレーム（スタジオ）」と「再生ボタン（▶）」を組み合わせた幾何学的なシンボル。
+  - 「スタック・フレーム」デザイン：奥に薄いフレーム、手前に濃いフレームを重ね、制作のレイヤー構造と完成形を表現。
+  - カラー: `indigo-500` (サイドバー内は `white`)。
+
 ## 8. Screen List (画面一覧)
 
 ### A. Public / Auth
 1.  **Login:** Email OTP認証（パスワードレス）。
     - 「メールアドレスを入力」→「届いた6桁のコードを入力」→ ログイン完了。
-    - 「メールアドレスを入力」→「届いた6桁のコードを入力」→ ログイン完了。
+    - 6桁のコードはペースト入力に対応。
+2.  **Legal Pages:**
+    - **Terms of Service:** 利用規約。
+    - **Privacy Policy:** プライバシーポリシー（AI学習除外の明記）。
+    - **Company:** 運営会社情報。
 
 ### B. Dashboard
-2.  **Production Dashboard:** 全プロジェクトのステータス管理、新規プロジェクト作成。
-3.  **Client Dashboard:** 参加しているプロジェクトの一覧。
+3.  **Production Dashboard:** 全プロジェクトのステータス管理、新規プロジェクト作成。
+4.  **Client Dashboard:** 参加しているプロジェクトの一覧。
 
 ### C. Project Workspace (Tab Layout)
-4.  **Overview Tab:**
-    - プロジェクト基本情報、ヒアリング回答（アンケート結果）、現在のフェーズ表示。
-5.  **Scenario Tab:**
+5.  **Overview Tab:**
+    - **Progress:** 現在のフェーズと進捗状況（最上部に配置）。
+    - **Details:** プロジェクト基本情報、ヒアリング回答概要。
+6.  **Hearing Tab:**
+    - 詳細なヒアリングシートの入力・閲覧。
+7.  **Scenario Tab:**
     - **Production:** シナリオ3案の入力・編集。
     - **Client:** 3案の比較・選択・承認。
-6.  **Workspace Tab (Unified Table):**
+8.  **Workspace Tab (Unified Table):**
     - **TanStack Table** を使用したメイン作業画面。
     - フェーズ（字コンテ → ビデオコンテ → ラフビデオ）の進行に合わせて、カラム（Video列など）が動的に追加される。
     - **Production:** コンテ入力、動画生成、Frame.io連携。
     - **Client:** 各行（シーン）ごとの確認、コメント、承認。
 
 ### D. Admin
-7.  **User Management:** 社内スタッフとクライアントアカウントの管理。
+9.  **User Management:**
+    - 社内スタッフとクライアントアカウントの管理（PMのみアクセス可）。
+    - ユーザー一覧、ロール変更、新規作成。
 
 ## 9. Others (その他要件)
 
