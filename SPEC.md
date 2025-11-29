@@ -6,7 +6,7 @@
 
 ## 2. ユーザー役割 (Roles)
 
-### A. Production Team (自社) - DB Role: `production`
+### A. Production Team (自社) - DB Role: `pm` / `creator`
 - **Sales/PM:** プロジェクト立ち上げ、ヒアリング管理、シナリオ提示、進行管理、ユーザー管理。
 - **Creator:** 字コンテ作成、ビデオコンテ制作、動画生成、修正対応。
 
@@ -72,16 +72,44 @@
 
 ## 5. データモデル (Supabase Schema Draft)
 
-- **profiles** (New):
-  - `id`, `email`, `role` ('production' | 'client'), `full_name`, `company_name`, `avatar_url`
-- **projects**:
-  - `id`, `client_name`, `client_email`, `sales_rep`, `pm_name`, `current_phase` (1-7)
-- **scenarios**:
-  - `id`, `project_id`, `option_a`, `option_b`, `option_c`, `selected_option`
-- **scenes**:
-  - `id`, `project_id`, `scene_no`, `action`, `dialogue`, `duration`
-- **approvals**:
-  - `id`, `project_id`, `phase_number`, `approved_at`, `memo`, `approved_by`
+- **profiles** (ユーザー情報):
+  - `id`: ユーザーID (UUID)
+  - `email`: メールアドレス
+  - `role`: 役割 ('pm': 制作進行, 'creator': クリエイター, 'client': クライアント)
+  - `full_name`: 氏名
+  - `company_name`: 会社名
+
+- **projects** (プロジェクト基本情報):
+  - `id`: プロジェクトID
+  - `client_name`: クライアント担当者名
+  - `client_email`: クライアント連絡先メールアドレス
+  - `sales_rep`: 営業担当者名
+  - `pm_name`: PM担当者名
+  - `current_phase`: 現在の進行フェーズ (1-7)
+
+- **scenarios** (シナリオ案):
+  - `id`: シナリオID
+  - `project_id`: プロジェクトID（外部キー）
+  - `option_a`: シナリオ案Aの内容
+  - `option_b`: シナリオ案Bの内容
+  - `option_c`: シナリオ案Cの内容
+  - `selected_option`: 採用された案 ('A', 'B', 'C')
+
+- **scenes** (シーン詳細 - 字コンテ/ビデオコンテ):
+  - `id`: シーンID
+  - `project_id`: プロジェクトID（外部キー）
+  - `scene_no`: シーン番号
+  - `action`: ト書き（アクション・映像の動き）
+  - `dialogue`: セリフ（ナレーション）
+  - `duration`: 秒数
+
+- **approvals** (承認履歴):
+  - `id`: 承認ID
+  - `project_id`: プロジェクトID（外部キー）
+  - `phase_number`: 承認されたフェーズ番号
+  - `approved_at`: 承認日時
+  - `memo`: 承認時のコメント・メモ
+  - `approved_by`: 承認者ID
 
 ## 6. 外部システム連携
 - **OpenAI API:** シナリオ・字コンテ生成。
