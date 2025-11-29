@@ -78,22 +78,29 @@
   - `role`: 役割 ('pm': 制作進行, 'creator': クリエイター, 'client': クライアント)
   - `full_name`: 氏名
   - `company_name`: 会社名
+  - `created_at`: 作成日時
+  - `updated_at`: 更新日時
 
 - **projects** (プロジェクト基本情報):
   - `id`: プロジェクトID
   - `description`: プロジェクト概要
   - `current_phase`: 現在の進行フェーズ (1-7)
+  - `created_at`: 作成日時
+  - `updated_at`: 更新日時
 
 - **project_members** (プロジェクトメンバー - 複数ユーザー管理):
   - `id`: ID
   - `project_id`: プロジェクトID（外部キー）
   - `user_id`: ユーザーID (profiles.id 外部キー)
+  - `created_at`: 作成日時
 
 - **project_phases** (フェーズ管理・期限):
   - `id`: ID
   - `project_id`: プロジェクトID（外部キー）
   - `phase_number`: フェーズ番号 (1-7)
   - `deadline`: 完了予定日 (期限)
+  - `created_at`: 作成日時
+  - `updated_at`: 更新日時
 
 - **hearings** (ヒアリングシート):
   - `id`: ID
@@ -111,6 +118,7 @@
     - **10. その他**: `otherNotes` (その他備考), `expectations` (期待値)
   - `status`: ステータス ('draft', 'completed')
   - `updated_at`: 更新日時
+  - `created_at`: 作成日時
 
 - **scenarios** (シナリオ案):
   - `id`: シナリオID
@@ -119,6 +127,8 @@
   - `option_b`: シナリオ案Bの内容
   - `option_c`: シナリオ案Cの内容
   - `selected_option`: 採用された案 ('A', 'B', 'C')
+  - `created_at`: 作成日時
+  - `updated_at`: 更新日時
 
 - **scenes** (シーン詳細 - 字コンテ/ビデオコンテ):
   - `id`: シーンID
@@ -127,6 +137,8 @@
   - `action`: ト書き（アクション・映像の動き）
   - `dialogue`: セリフ（ナレーション）
   - `duration`: 秒数
+  - `created_at`: 作成日時
+  - `updated_at`: 更新日時
 
 - **approvals** (承認履歴):
   - `id`: 承認ID
@@ -135,6 +147,7 @@
   - `approved_at`: 承認日時
   - `memo`: 承認時のコメント・メモ
   - `approved_by`: 承認者ID
+  - `created_at`: 作成日時
 
 ## 6. 外部システム連携
 - **OpenAI API:** シナリオ・字コンテ生成。
