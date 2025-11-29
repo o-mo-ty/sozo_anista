@@ -83,9 +83,15 @@
   - `id`: プロジェクトID
   - `client_name`: クライアント担当者名
   - `client_email`: クライアント連絡先メールアドレス
-  - `sales_rep`: 営業担当者名
-  - `pm_name`: PM担当者名
+  - `description`: プロジェクト概要
   - `current_phase`: 現在の進行フェーズ (1-7)
+
+- **project_phases** (フェーズ管理・期限):
+  - `id`: ID
+  - `project_id`: プロジェクトID（外部キー）
+  - `phase_number`: フェーズ番号 (1-7)
+  - `deadline`: 完了予定日 (期限)
+  - `status`: ステータス (e.g., 'pending', 'in_progress', 'completed')
 
 - **scenarios** (シナリオ案):
   - `id`: シナリオID
