@@ -88,7 +88,6 @@
   - `id`: ID
   - `project_id`: プロジェクトID（外部キー）
   - `user_id`: ユーザーID (profiles.id 外部キー)
-  - `role`: プロジェクト内での役割 (e.g., 'main_client', 'sub_client')
 
 - **project_phases** (フェーズ管理・期限):
   - `id`: ID
