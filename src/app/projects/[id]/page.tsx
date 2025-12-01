@@ -33,13 +33,13 @@ export default function ProjectDetailPage() {
     const getStatusBadge = (status: string) => {
         switch (status) {
             case 'completed':
-                return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20">完了</Badge>
+                return <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20">完了</Badge>
             case 'review':
-                return <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20">クライアント様確認中</Badge>
+                return <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20">クライアント様確認中</Badge>
             case 'production':
-                return <Badge className="bg-indigo-500/10 text-indigo-400 border-indigo-500/20">制作チーム対応中</Badge>
+                return <Badge className="bg-indigo-500/10 text-indigo-600 border-indigo-500/20">制作チーム対応中</Badge>
             default:
-                return <Badge variant="outline" className="text-zinc-400 border-zinc-700">準備中</Badge>
+                return <Badge variant="outline" className="text-muted-foreground border-border">準備中</Badge>
         }
     }
 
@@ -115,9 +115,9 @@ export default function ProjectDetailPage() {
                 }`}>
 
                 <div className="flex items-center gap-4">
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${nextAction.variant === 'warning' ? 'bg-rose-500/10 text-rose-400' :
-                        nextAction.variant === 'info' ? 'bg-indigo-500/10 text-indigo-400' :
-                            'bg-emerald-500/10 text-emerald-400'
+                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${nextAction.variant === 'warning' ? 'bg-rose-500/10 text-rose-500' :
+                        nextAction.variant === 'info' ? 'bg-indigo-500/10 text-indigo-500' :
+                            'bg-emerald-500/10 text-emerald-500'
                         }`}>
                         {nextAction.variant === 'warning' && <FileEdit className="h-5 w-5" />}
                         {nextAction.variant === 'info' && <Clock className="h-5 w-5" />}
@@ -125,14 +125,14 @@ export default function ProjectDetailPage() {
                     </div>
 
                     <div>
-                        <div className={`text-xs font-bold tracking-wider uppercase mb-1 ${nextAction.variant === 'warning' ? 'text-rose-400/80' :
-                            nextAction.variant === 'info' ? 'text-indigo-400/80' :
-                                'text-emerald-400/80'
+                        <div className={`text-xs font-bold tracking-wider uppercase mb-1 ${nextAction.variant === 'warning' ? 'text-rose-500/80' :
+                            nextAction.variant === 'info' ? 'text-indigo-500/80' :
+                                'text-emerald-500/80'
                             }`}>
                             {nextAction.variant === 'warning' ? 'Next Action' :
                                 nextAction.variant === 'info' ? 'Status' : 'Completed'}
                         </div>
-                        <p className="text-base font-medium text-zinc-300">
+                        <p className="text-base font-medium text-foreground">
                             {nextAction.message.replace('要対応：', '')}
                         </p>
                     </div>
@@ -144,10 +144,10 @@ export default function ProjectDetailPage() {
                         className={`
                             font-medium transition-all shadow-sm border bg-transparent
                             ${nextAction.variant === 'warning'
-                                ? 'text-rose-400 border-rose-500/30 hover:bg-rose-500/10 hover:border-rose-500/50'
+                                ? 'text-rose-500 border-rose-500/30 hover:bg-rose-500/10 hover:border-rose-500/50'
                                 : ''}
                             ${nextAction.variant === 'info'
-                                ? 'text-indigo-400 border-indigo-500/30 hover:bg-indigo-500/10 hover:border-indigo-500/50'
+                                ? 'text-indigo-500 border-indigo-500/30 hover:bg-indigo-500/10 hover:border-indigo-500/50'
                                 : ''}
                         `}
                     >
@@ -193,7 +193,7 @@ export default function ProjectDetailPage() {
                         <Card className="bg-card/50 border-border backdrop-blur-sm">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                                 <CardTitle>プロジェクト詳細</CardTitle>
-                                <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-400 hover:text-white">
+                                <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
                                     <Edit2 className="h-4 w-4" />
                                 </Button>
                             </CardHeader>

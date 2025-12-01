@@ -158,34 +158,46 @@
 ## 7. UI/UX Design Guidelines
 
 ### A. Design Concept
-**"Creative Pro Dark"**
-- クリエイターの作業に集中できる、没入感のあるダークモードを基調とする。
-- コンテンツ（動画・画像）が主役となるよう、UI自体は主張しすぎない「Zinc/Slate」系のニュートラルカラーを採用。
-- **Glassmorphism:** サイドバーやモーダルには「すりガラス効果 (backdrop-blur)」を使用し、モダンで奥行きのある表現を行う。
+**"Universal Pro" (ユニバーサル・プロ)**
+- **デフォルト: 「ライトモード（白背景）」**。ビジネスシーンでの信頼感と、紙の書類のような読みやすさを重視。
+- **オプション: 「ダークモード」**。クリエイティブな作業に集中したいユーザー向けに、設定で切り替え可能にする。
+- **最優先事項:** どちらのモードでも「分かりやすさ・迷わせないこと」を徹底する。
 
 ### B. Color Palette
-- **Background:** `bg-zinc-950` (Deep Dark)
-- **Surface:** `bg-zinc-900/50` (Glassy Panels)
-- **Primary:** `text-white` (High Emphasis)
-- **Accent:** `indigo-500` (Action Buttons, Active States) - 知的でクリエイティブな印象。
-- **Status Colors:**
-  - **Success (Approved):** `emerald-500`
-  - **Warning (Review):** `amber-500`
-  - **Error (Fix Required):** `rose-500`
+#### Light Mode (Default)
+- **Background:** `bg-white` or `bg-zinc-50` (Clean & Bright)
+- **Surface:** `bg-white` (Cards/Panels) with `border-zinc-200`
+- **Primary Text:** `text-zinc-900` (High Contrast Black)
+- **Secondary Text:** `text-zinc-600` (Readable Gray)
+- **Accent:** `indigo-600` (Action Buttons) - 白背景でも視認性の高い少し濃い目のインディゴ。
 
-### C. Typography
-- **Font Family:** `Inter` (Google Fonts) - 可読性が高く、UIに適したサンセリフ体。
-- **Headings:** Bold / Tracking-tight (引き締まった印象)。
-- **Body:** Regular / Relaxed (読みやすさ重視)。
+#### Dark Mode (Option)
+- **Background:** `bg-zinc-950`
+- **Surface:** `bg-zinc-900`
+- **Primary Text:** `text-white`
+- **Secondary Text:** `text-zinc-300`
+- **Accent:** `indigo-500`
+
+#### Status Colors (Common)
+- **Success:** `emerald-600` (Light) / `emerald-500` (Dark)
+- **Warning:** `amber-600` (Light) / `amber-500` (Dark)
+- **Error:** `rose-600` (Light) / `rose-500` (Dark)
+
+### C. Typography & Language
+- **Language:** **「日本語ファースト」**。英語のラベル（Dashboard, Project等）は極力避け、「ホーム」「案件一覧」など直感的な日本語を使用する。
+- **Font Family:** `Inter` (英数字), `Noto Sans JP` (日本語)
+- **Base Size:** **16px** (通常より少し大きめ)。小さな文字は極力避ける。
+- **Weight:** 細いフォントは避け、Regular (400) または Medium (500) を基本とする。
 
 ### D. Components (shadcn/ui)
-- **Cards:** プロジェクト一覧やシーン詳細に使用。枠線は薄く (`border-zinc-800`)、ホバー時に微細なグロー効果。
-- **Tables:** 字コンテ編集に使用。密度を高め (`compact`)、プロフェッショナルなツール感を出す。
-- **Dialogs/Sheets:** 詳細情報の表示や編集フォームに使用。アニメーション付きでスムーズに表示。
+- **Buttons:** 「押せること」がひと目で分かるデザイン。枠線や背景色をはっきりさせる。フラットすぎるデザインは避ける。
+- **Cards:** 情報密度を下げ、余白 (`p-6`以上) を十分に取る。
+- **Tables:** 詰め込みすぎない (`relaxed`)。行間を広げ、視線の移動を楽にする。
+- **Inputs:** 入力欄の背景色を明確にし、ラベルと入力エリアの対応関係を分かりやすくする。
 
 ### E. Micro-Interactions
-- ボタンのホバー、クリック時のフィードバックを徹底する。
-- ページ遷移やタブ切り替えには `framer-motion` を使用し、シームレスな体験を提供する。
+- **Feedback:** ホバーやクリック時の反応は分かりやすく（色が変わる、沈む等）。
+- **Static Clarity:** ホバーしなくても「何ができるか」が分かる状態をデフォルトにする（ツールチップだけに頼らない）。
 
 ### F. Branding (Logo)
 - **Geometric Play Frame:**
@@ -195,7 +207,7 @@
 
 ## 8. Screen List (画面一覧)
 
-### A. Public / Auth
+### A. 公開 / 認証
 1.  **Login:** Email OTP認証（パスワードレス）。
     - 「メールアドレスを入力」→「届いた6桁のコードを入力」→ ログイン完了。
     - 6桁のコードはペースト入力に対応。
@@ -204,11 +216,11 @@
     - **Privacy Policy:** プライバシーポリシー（AI学習除外の明記）。
     - **Company:** 運営会社情報。
 
-### B. Dashboard
+### B. ダッシュボード
 3.  **Production Dashboard:** 全プロジェクトのステータス管理、新規プロジェクト作成。
 4.  **Client Dashboard:** 参加しているプロジェクトの一覧。
 
-### C. Project Workspace (Tab Layout)
+### C. プロジェクトワークスペース (タブレイアウト)
 5.  **Overview Tab:**
     - **Progress:** 現在のフェーズと進捗状況（最上部に配置）。
     - **Details:** プロジェクト基本情報、ヒアリング回答概要。
@@ -223,7 +235,7 @@
     - **Production:** コンテ入力、動画生成、Frame.io連携。
     - **Client:** 各行（シーン）ごとの確認、コメント、承認。
 
-### D. Admin
+### D. 管理
 9.  **User Management:**
     - 社内スタッフとクライアントアカウントの管理（PMのみアクセス可）。
     - ユーザー一覧、ロール変更、新規作成。

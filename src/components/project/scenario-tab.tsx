@@ -188,15 +188,15 @@ export function ScenarioTab({ projectId }: ScenarioTabProps) {
         <div className="space-y-6 pb-20 relative">
             <div className="flex items-center justify-between">
                 <div>
-                    <h2 className="text-xl font-semibold text-white flex items-center gap-2">
+                    <h2 className="text-xl font-semibold text-foreground flex items-center gap-2">
                         シナリオ選択
                         {isLoading && (
-                            <span className="text-sm font-normal text-zinc-500 ml-2 animate-pulse">
+                            <span className="text-sm font-normal text-muted-foreground ml-2 animate-pulse">
                                 データ読み込み中...
                             </span>
                         )}
                     </h2>
-                    <p className="text-zinc-400">このプロジェクトに最適な方向性を選択してください。</p>
+                    <p className="text-muted-foreground">このプロジェクトに最適な方向性を選択してください。</p>
                 </div>
                 <div className="flex gap-2">
                     {/* Admin only controls would go here */}
@@ -219,17 +219,17 @@ export function ScenarioTab({ projectId }: ScenarioTabProps) {
                             className={`
                                 group relative overflow-hidden rounded-xl border transition-all duration-300 cursor-pointer
                                 ${isSelected
-                                    ? 'border-indigo-500/50 bg-indigo-950/20 shadow-[0_0_40px_-10px_rgba(99,102,241,0.3)] scale-[1.02]'
-                                    : 'border-white/5 bg-zinc-900/40 hover:bg-zinc-900/60 hover:border-white/10 hover:-translate-y-1'
+                                    ? 'border-primary/50 bg-primary/5 shadow-[0_0_40px_-10px_rgba(99,102,241,0.3)] scale-[1.02]'
+                                    : 'border-border bg-card hover:bg-accent/50 hover:border-accent-foreground/10 hover:-translate-y-1'
                                 }
                             `}
                         >
                             {/* Background Gradient Effect */}
-                            <div className={`absolute inset-0 bg-gradient-to-br transition-opacity duration-500 ${isSelected ? 'from-indigo-500/10 via-purple-500/5 to-transparent opacity-100' : 'from-white/5 to-transparent opacity-0 group-hover:opacity-100'}`} />
+                            <div className={`absolute inset-0 bg-gradient-to-br transition-opacity duration-500 ${isSelected ? 'from-primary/10 via-purple-500/5 to-transparent opacity-100' : 'from-muted/5 to-transparent opacity-0 group-hover:opacity-100'}`} />
 
                             {/* Selection Indicator */}
                             <div className={`absolute top-4 right-4 transition-all duration-300 ${isSelected ? 'opacity-100 scale-100' : 'opacity-0 scale-50'}`}>
-                                <div className="bg-indigo-500 text-white p-1.5 rounded-full shadow-lg shadow-indigo-500/40">
+                                <div className="bg-primary text-primary-foreground p-1.5 rounded-full shadow-lg shadow-primary/40">
                                     <Check className="h-4 w-4" />
                                 </div>
                             </div>
@@ -240,33 +240,33 @@ export function ScenarioTab({ projectId }: ScenarioTabProps) {
                                         <span className={`
                                             px-3 py-1 rounded-full text-xs font-bold tracking-wider
                                             ${isSelected
-                                                ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/30'
-                                                : 'bg-zinc-800 text-zinc-400 group-hover:bg-zinc-700 group-hover:text-zinc-300 transition-colors'
+                                                ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/30'
+                                                : 'bg-muted text-muted-foreground group-hover:bg-muted/80 group-hover:text-foreground transition-colors'
                                             }
                                         `}>
                                             {optionLabel}
                                         </span>
                                     </div>
-                                    <h3 className={`text-lg font-bold leading-snug transition-colors ${isSelected ? 'text-white' : 'text-zinc-200 group-hover:text-white'}`}>
+                                    <h3 className={`text-lg font-bold leading-snug transition-colors ${isSelected ? 'text-foreground' : 'text-foreground/80 group-hover:text-foreground'}`}>
                                         {scenario.title.split(':')[1] || scenario.title}
                                     </h3>
                                 </div>
 
                                 <div className="flex-1">
-                                    <div className={`text-sm leading-relaxed transition-colors prose prose-invert prose-sm max-w-none ${isSelected ? 'text-zinc-300' : 'text-zinc-400 group-hover:text-zinc-300'}`}>
+                                    <div className={`text-sm leading-relaxed transition-colors prose prose-sm max-w-none dark:prose-invert ${isSelected ? 'text-foreground/90' : 'text-muted-foreground group-hover:text-foreground/80'}`}>
                                         <ReactMarkdown remarkPlugins={[remarkBreaks]}>{scenario.content}</ReactMarkdown>
                                     </div>
                                 </div>
 
-                                <div className={`mt-6 pt-4 border-t transition-colors ${isSelected ? 'border-indigo-500/20' : 'border-white/5'}`}>
-                                    <div className={`text-xs font-medium flex items-center justify-center gap-2 transition-colors ${isSelected ? 'text-indigo-400' : 'text-zinc-500 group-hover:text-zinc-400'}`}>
+                                <div className={`mt-6 pt-4 border-t transition-colors ${isSelected ? 'border-primary/20' : 'border-border'}`}>
+                                    <div className={`text-xs font-medium flex items-center justify-center gap-2 transition-colors ${isSelected ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground/70'}`}>
                                         {isSelected ? (
                                             <span className="flex items-center gap-2">
                                                 <Check className="h-4 w-4" />
                                                 選択中
                                             </span>
                                         ) : (
-                                            <span className="group-hover:text-zinc-300 transition-colors">クリックして選択</span>
+                                            <span className="group-hover:text-foreground transition-colors">クリックして選択</span>
                                         )}
                                     </div>
                                 </div>
@@ -277,9 +277,9 @@ export function ScenarioTab({ projectId }: ScenarioTabProps) {
             </div>
 
             {/* Selection & Comment Area */}
-            <Card className="bg-zinc-900/50 border-zinc-800 mt-8">
+            <Card className="bg-card border-border mt-8">
                 <CardHeader>
-                    <CardTitle className="text-lg text-white">選択したシナリオへのコメント・要望</CardTitle>
+                    <CardTitle className="text-lg text-foreground">選択したシナリオへのコメント・要望</CardTitle>
                     <CardDescription>
                         選択した案について、修正したい点や具体的な要望があればご記入ください。
                     </CardDescription>
@@ -289,14 +289,14 @@ export function ScenarioTab({ projectId }: ScenarioTabProps) {
                         placeholder="例: 案Aの方向性で良いですが、最後のシーンはもう少し落ち着いた雰囲気にしたいです。"
                         value={clientComment}
                         onChange={(e) => setClientComment(e.target.value)}
-                        className="min-h-[120px] bg-zinc-950/50 border-zinc-800"
+                        className="min-h-[120px] bg-background/50 border-border"
                     />
                 </CardContent>
-                <CardFooter className="flex justify-end border-t border-zinc-800 pt-6">
+                <CardFooter className="flex justify-end border-t border-border pt-6">
                     <Button
                         onClick={handleSave}
                         disabled={isSaving || !selectedOption}
-                        className="bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-500/20 min-w-[200px] h-12 text-lg"
+                        className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 min-w-[200px] h-12 text-lg"
                     >
                         {isSaving ? (
                             <>

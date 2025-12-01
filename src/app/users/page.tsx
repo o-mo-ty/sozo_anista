@@ -116,26 +116,26 @@ export default function UsersPage() {
     const getRoleBadge = (role: string) => {
         switch (role) {
             case 'pm':
-                return <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 hover:bg-purple-500/20">制作PM</Badge>
+                return <Badge className="bg-purple-500/10 text-purple-600 border-purple-500/20 hover:bg-purple-500/20">制作PM</Badge>
             case 'creator':
-                return <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20">制作メンバー</Badge>
+                return <Badge className="bg-blue-500/10 text-blue-600 border-blue-500/20 hover:bg-blue-500/20">制作メンバー</Badge>
             case 'client':
-                return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20">クライアント</Badge>
+                return <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 hover:bg-emerald-500/20">クライアント</Badge>
             default:
-                return <Badge variant="outline" className="text-zinc-400 border-zinc-700">その他</Badge>
+                return <Badge variant="outline" className="text-muted-foreground border-border">その他</Badge>
         }
     }
 
     const getRoleIcon = (role: string) => {
         switch (role) {
             case 'pm':
-                return <Briefcase className="h-3 w-3 text-purple-400" />
+                return <Briefcase className="h-3 w-3 text-purple-600" />
             case 'creator':
-                return <PenTool className="h-3 w-3 text-blue-400" />
+                return <PenTool className="h-3 w-3 text-blue-600" />
             case 'client':
-                return <UserIcon className="h-3 w-3 text-emerald-400" />
+                return <UserIcon className="h-3 w-3 text-emerald-600" />
             default:
-                return <UserIcon className="h-3 w-3 text-zinc-400" />
+                return <UserIcon className="h-3 w-3 text-muted-foreground" />
         }
     }
 
@@ -163,10 +163,10 @@ export default function UsersPage() {
                     />
 
                     {/* Unified Card Container */}
-                    <div className="rounded-2xl border border-white/5 bg-zinc-900/30 overflow-hidden backdrop-blur-sm shadow-xl">
+                    <div className="rounded-2xl border border-border bg-card overflow-hidden backdrop-blur-sm shadow-xl">
                         {/* Card Header / Action Bar */}
-                        <div className="p-4 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/5">
-                            <div className="text-sm text-zinc-400 font-medium pl-2">
+                        <div className="p-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4 bg-muted/30">
+                            <div className="text-sm text-muted-foreground font-medium pl-2">
                                 全 {filteredUsers.length} 名のユーザー
                             </div>
 
@@ -175,11 +175,11 @@ export default function UsersPage() {
                                 <div className={`relative transition-all duration-300 ease-in-out ${isSearchOpen ? 'w-64' : 'w-10'}`}>
                                     {isSearchOpen ? (
                                         <div className="relative">
-                                            <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                                            <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                             <Input
                                                 autoFocus
                                                 placeholder="名前、メール、会社名で検索..."
-                                                className="pl-9 pr-8 bg-zinc-950/50 border-zinc-700 focus:ring-indigo-500 transition-all h-9 text-sm"
+                                                className="pl-9 pr-8 bg-background border-border focus:ring-primary transition-all h-9 text-sm"
                                                 value={searchQuery}
                                                 onChange={(e) => setSearchQuery(e.target.value)}
                                                 onBlur={() => !searchQuery && setIsSearchOpen(false)}
@@ -189,7 +189,7 @@ export default function UsersPage() {
                                                     setSearchQuery('')
                                                     setIsSearchOpen(false)
                                                 }}
-                                                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
+                                                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                                             >
                                                 <X className="h-3 w-3" />
                                             </button>
@@ -199,7 +199,7 @@ export default function UsersPage() {
                                             variant="ghost"
                                             size="icon"
                                             onClick={() => setIsSearchOpen(true)}
-                                            className="text-zinc-400 hover:text-white hover:bg-zinc-800 h-9 w-9"
+                                            className="text-muted-foreground hover:text-foreground hover:bg-accent h-9 w-9"
                                         >
                                             <Search className="h-4 w-4" />
                                         </Button>
@@ -211,28 +211,28 @@ export default function UsersPage() {
                                     variant="ghost"
                                     size="icon"
                                     onClick={() => setIsFilterOpen(!isFilterOpen)}
-                                    className={`transition-colors h-9 w-9 ${isFilterOpen || roleFilter ? 'text-indigo-400 bg-indigo-500/10' : 'text-zinc-400 hover:text-white hover:bg-zinc-800'}`}
+                                    className={`transition-colors h-9 w-9 ${isFilterOpen || roleFilter ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-accent'}`}
                                 >
                                     <Filter className="h-4 w-4" />
                                 </Button>
 
-                                <div className="h-6 w-px bg-zinc-800 mx-2" />
+                                <div className="h-6 w-px bg-border mx-2" />
 
                                 <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
                                     <DialogTrigger asChild>
-                                        <Button className="bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 shadow-none h-9 text-sm px-4">
+                                        <Button className="bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20 shadow-none h-9 text-sm px-4">
                                             <Plus className="mr-2 h-4 w-4" />
                                             新規ユーザー
                                         </Button>
                                     </DialogTrigger>
-                                    <DialogContent className="sm:max-w-[480px] bg-zinc-950 border-zinc-800 text-zinc-100 p-0 overflow-hidden gap-0">
-                                        <DialogHeader className="p-6 bg-zinc-900/50 border-b border-white/5 flex flex-row items-start gap-4 space-y-0">
-                                            <div className="h-10 w-10 rounded-full bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 shrink-0">
-                                                <UserIcon className="h-5 w-5 text-indigo-400" />
+                                    <DialogContent className="sm:max-w-[480px] bg-background border-border text-foreground p-0 overflow-hidden gap-0">
+                                        <DialogHeader className="p-6 bg-muted/30 border-b border-border flex flex-row items-start gap-4 space-y-0">
+                                            <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20 shrink-0">
+                                                <UserIcon className="h-5 w-5 text-primary" />
                                             </div>
                                             <div className="flex flex-col gap-1">
                                                 <DialogTitle className="text-xl">新規ユーザー作成</DialogTitle>
-                                                <DialogDescription className="text-zinc-400">
+                                                <DialogDescription className="text-muted-foreground">
                                                     新しいユーザーのアカウント情報を入力してください。
                                                 </DialogDescription>
                                             </div>
@@ -240,82 +240,82 @@ export default function UsersPage() {
 
                                         <div className="p-6 space-y-5">
                                             <div className="space-y-2">
-                                                <Label htmlFor="name" className="text-zinc-300 text-xs font-medium ml-1">
-                                                    名前 <span className="text-red-400">*</span>
+                                                <Label htmlFor="name" className="text-foreground text-xs font-medium ml-1">
+                                                    名前 <span className="text-red-500">*</span>
                                                 </Label>
                                                 <div className="relative">
-                                                    <UserIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                                                    <UserIcon className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                                     <Input
                                                         id="name"
                                                         placeholder="山田 太郎"
                                                         value={newUser.name}
                                                         onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                                                        className="pl-9 bg-zinc-900/50 border-zinc-700 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                                                        className="pl-9 bg-background border-border focus:ring-primary focus:border-primary transition-all"
                                                     />
                                                 </div>
                                             </div>
 
                                             <div className="space-y-2">
-                                                <Label htmlFor="email" className="text-zinc-300 text-xs font-medium ml-1">
-                                                    メールアドレス <span className="text-red-400">*</span>
+                                                <Label htmlFor="email" className="text-foreground text-xs font-medium ml-1">
+                                                    メールアドレス <span className="text-red-500">*</span>
                                                 </Label>
                                                 <div className="relative">
-                                                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                                                    <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                                     <Input
                                                         id="email"
                                                         type="email"
                                                         placeholder="taro@example.com"
                                                         value={newUser.email}
                                                         onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                                                        className="pl-9 bg-zinc-900/50 border-zinc-700 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                                                        className="pl-9 bg-background border-border focus:ring-primary focus:border-primary transition-all"
                                                     />
                                                 </div>
                                             </div>
 
                                             <div className="grid grid-cols-2 gap-4">
                                                 <div className="space-y-2">
-                                                    <Label htmlFor="company" className="text-zinc-300 text-xs font-medium ml-1">
+                                                    <Label htmlFor="company" className="text-foreground text-xs font-medium ml-1">
                                                         会社名
                                                     </Label>
                                                     <div className="relative">
-                                                        <Building2 className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                                                        <Building2 className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                                         <Input
                                                             id="company"
                                                             placeholder="株式会社..."
                                                             value={newUser.company}
                                                             onChange={(e) => setNewUser({ ...newUser, company: e.target.value })}
-                                                            className="pl-9 bg-zinc-900/50 border-zinc-700 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                                                            className="pl-9 bg-background border-border focus:ring-primary focus:border-primary transition-all"
                                                         />
                                                     </div>
                                                 </div>
 
                                                 <div className="space-y-2">
-                                                    <Label htmlFor="role" className="text-zinc-300 text-xs font-medium ml-1">
+                                                    <Label htmlFor="role" className="text-foreground text-xs font-medium ml-1">
                                                         役割
                                                     </Label>
                                                     <Select
                                                         value={newUser.role}
                                                         onValueChange={(value: 'pm' | 'creator' | 'client') => setNewUser({ ...newUser, role: value })}
                                                     >
-                                                        <SelectTrigger className="bg-zinc-900/50 border-zinc-700 focus:ring-indigo-500 focus:border-indigo-500">
+                                                        <SelectTrigger className="bg-background border-border focus:ring-primary focus:border-primary">
                                                             <SelectValue placeholder="役割を選択" />
                                                         </SelectTrigger>
-                                                        <SelectContent className="bg-zinc-900 border-zinc-800">
+                                                        <SelectContent className="bg-popover border-border">
                                                             <SelectItem value="client">
                                                                 <div className="flex items-center gap-2">
-                                                                    <UserIcon className="h-3 w-3 text-emerald-400" />
+                                                                    <UserIcon className="h-3 w-3 text-emerald-600" />
                                                                     <span>クライアント</span>
                                                                 </div>
                                                             </SelectItem>
                                                             <SelectItem value="pm">
                                                                 <div className="flex items-center gap-2">
-                                                                    <Briefcase className="h-3 w-3 text-purple-400" />
+                                                                    <Briefcase className="h-3 w-3 text-purple-600" />
                                                                     <span>制作PM</span>
                                                                 </div>
                                                             </SelectItem>
                                                             <SelectItem value="creator">
                                                                 <div className="flex items-center gap-2">
-                                                                    <PenTool className="h-3 w-3 text-blue-400" />
+                                                                    <PenTool className="h-3 w-3 text-blue-600" />
                                                                     <span>制作メンバー</span>
                                                                 </div>
                                                             </SelectItem>
@@ -325,13 +325,13 @@ export default function UsersPage() {
                                             </div>
                                         </div>
 
-                                        <DialogFooter className="p-6 py-4 bg-zinc-900/30 border-t-0 items-center">
-                                            <Button variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-zinc-400 hover:text-white hover:bg-zinc-800">
+                                        <DialogFooter className="p-6 py-4 bg-muted/30 border-t-0 items-center">
+                                            <Button variant="ghost" onClick={() => setIsDialogOpen(false)} className="text-muted-foreground hover:text-foreground hover:bg-accent">
                                                 キャンセル
                                             </Button>
                                             <Button
                                                 onClick={handleCreateUser}
-                                                className="bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 text-white shadow-lg shadow-indigo-500/20 border border-indigo-400/20"
+                                                className="bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-primary/20 border border-primary/20"
                                             >
                                                 ユーザーを作成
                                             </Button>
@@ -342,33 +342,33 @@ export default function UsersPage() {
                         </div>
 
                         {/* Expandable Filter Bar (Inside Card) */}
-                        <div className={`overflow-hidden transition-all duration-300 ease-in-out bg-zinc-900/50 border-b border-white/5 ${isFilterOpen ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
+                        <div className={`overflow-hidden transition-all duration-300 ease-in-out bg-muted/30 border-b border-border ${isFilterOpen ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
                             <div className="flex items-center gap-2 p-3 pl-6">
-                                <span className="text-xs text-zinc-500 mr-2">役割:</span>
+                                <span className="text-xs text-muted-foreground mr-2">役割:</span>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-zinc-700 hover:bg-zinc-800 transition-colors ${!roleFilter ? 'bg-zinc-800 text-white border-zinc-600' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-border hover:bg-accent transition-colors ${!roleFilter ? 'bg-accent text-foreground border-border' : 'text-muted-foreground'}`}
                                     onClick={() => setRoleFilter(null)}
                                 >
                                     すべて
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-purple-500/30 hover:bg-purple-500/20 transition-colors ${roleFilter === 'pm' ? 'bg-purple-500/20 text-purple-300 border-purple-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-purple-500/30 hover:bg-purple-500/20 transition-colors ${roleFilter === 'pm' ? 'bg-purple-500/20 text-purple-600 border-purple-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setRoleFilter('pm')}
                                 >
                                     制作PM
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-blue-500/30 hover:bg-blue-500/20 transition-colors ${roleFilter === 'creator' ? 'bg-blue-500/20 text-blue-300 border-blue-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-blue-500/30 hover:bg-blue-500/20 transition-colors ${roleFilter === 'creator' ? 'bg-blue-500/20 text-blue-600 border-blue-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setRoleFilter('creator')}
                                 >
                                     制作メンバー
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-emerald-500/30 hover:bg-emerald-500/20 transition-colors ${roleFilter === 'client' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-emerald-500/30 hover:bg-emerald-500/20 transition-colors ${roleFilter === 'client' ? 'bg-emerald-500/20 text-emerald-600 border-emerald-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setRoleFilter('client')}
                                 >
                                     クライアント
@@ -379,18 +379,18 @@ export default function UsersPage() {
                         {/* Table */}
                         <div className="overflow-x-auto">
                             <Table>
-                                <TableHeader className="bg-zinc-900/50 border-b border-white/5">
+                                <TableHeader className="bg-muted/30 border-b border-border">
                                     <TableRow className="border-none hover:bg-transparent">
-                                        <TableHead className="text-zinc-500 font-medium pl-6 h-12">ユーザー名</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">会社名</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">役割</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">メールアドレス</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium pl-6 h-12">ユーザー名</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">会社名</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">役割</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">メールアドレス</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {filteredUsers.length === 0 ? (
                                         <TableRow>
-                                            <TableCell colSpan={4} className="h-32 text-center text-zinc-500">
+                                            <TableCell colSpan={4} className="h-32 text-center text-muted-foreground">
                                                 ユーザーが見つかりません
                                             </TableCell>
                                         </TableRow>
@@ -398,22 +398,22 @@ export default function UsersPage() {
                                         filteredUsers.map((user) => (
                                             <TableRow
                                                 key={user.id}
-                                                className="border-b border-white/5 hover:bg-white/5 group cursor-pointer transition-all"
+                                                className="border-b border-border hover:bg-accent/50 group cursor-pointer transition-all"
                                             >
-                                                <TableCell className="font-medium text-white pl-6 py-4">
+                                                <TableCell className="font-medium text-foreground pl-6 py-4">
                                                     <div className="flex items-center gap-3">
-                                                        <Avatar className="h-8 w-8 ring-1 ring-white/10">
+                                                        <Avatar className="h-8 w-8 ring-1 ring-border">
                                                             <AvatarImage src={user.avatar} />
-                                                            <AvatarFallback className="bg-zinc-800 text-zinc-400 text-xs">
+                                                            <AvatarFallback className="bg-muted text-muted-foreground text-xs">
                                                                 {user.name.slice(0, 2)}
                                                             </AvatarFallback>
                                                         </Avatar>
-                                                        <span className="group-hover:text-indigo-400 transition-colors">{user.name}</span>
+                                                        <span className="group-hover:text-primary transition-colors">{user.name}</span>
                                                     </div>
                                                 </TableCell>
-                                                <TableCell className="text-zinc-300">
+                                                <TableCell className="text-muted-foreground">
                                                     <div className="flex items-center gap-2">
-                                                        <Building2 className="h-3 w-3 text-zinc-500" />
+                                                        <Building2 className="h-3 w-3 text-muted-foreground" />
                                                         {user.company}
                                                     </div>
                                                 </TableCell>
@@ -423,9 +423,9 @@ export default function UsersPage() {
                                                         {getRoleBadge(user.role)}
                                                     </div>
                                                 </TableCell>
-                                                <TableCell className="text-zinc-300">
+                                                <TableCell className="text-muted-foreground">
                                                     <div className="flex items-center gap-2">
-                                                        <Mail className="h-3 w-3 text-zinc-500" />
+                                                        <Mail className="h-3 w-3 text-muted-foreground" />
                                                         {user.email}
                                                     </div>
                                                 </TableCell>

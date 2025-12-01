@@ -139,13 +139,13 @@ function ProjectsContent() {
     const getStatusBadge = (status: string) => {
         switch (status) {
             case 'completed':
-                return <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20">完了</Badge>
+                return <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 hover:bg-emerald-500/20">完了</Badge>
             case 'review':
-                return <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 hover:bg-amber-500/20">クライアント様確認中</Badge>
+                return <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20">クライアント様確認中</Badge>
             case 'production':
-                return <Badge className="bg-indigo-500/10 text-indigo-400 border-indigo-500/20 hover:bg-indigo-500/20">制作チーム対応中</Badge>
+                return <Badge className="bg-indigo-500/10 text-indigo-600 border-indigo-500/20 hover:bg-indigo-500/20">制作チーム対応中</Badge>
             default:
-                return <Badge variant="outline" className="text-zinc-400 border-zinc-700">準備中</Badge>
+                return <Badge variant="outline" className="text-muted-foreground border-border">準備中</Badge>
         }
     }
 
@@ -160,10 +160,10 @@ function ProjectsContent() {
                     />
 
                     {/* Unified Card Container */}
-                    <div className="rounded-2xl border border-white/5 bg-zinc-900/30 overflow-hidden backdrop-blur-sm shadow-xl">
+                    <div className="rounded-2xl border border-border bg-card overflow-hidden backdrop-blur-sm shadow-xl">
                         {/* Card Header / Action Bar */}
-                        <div className="p-4 border-b border-white/5 flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white/5">
-                            <div className="text-sm text-zinc-400 font-medium pl-2">
+                        <div className="p-4 border-b border-border flex flex-col md:flex-row md:items-center justify-between gap-4 bg-muted/30">
+                            <div className="text-sm text-muted-foreground font-medium pl-2">
                                 全 {filteredProjects.length} 件のプロジェクト
                             </div>
 
@@ -172,11 +172,11 @@ function ProjectsContent() {
                                 <div className={`relative transition-all duration-300 ease-in-out ${isSearchOpen ? 'w-64' : 'w-10'}`}>
                                     {isSearchOpen ? (
                                         <div className="relative">
-                                            <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                                            <Search className="absolute left-2.5 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                                             <Input
                                                 autoFocus
                                                 placeholder="検索..."
-                                                className="pl-9 pr-8 bg-zinc-950/50 border-zinc-700 focus:ring-indigo-500 transition-all h-9 text-sm"
+                                                className="pl-9 pr-8 bg-background border-border focus:ring-primary transition-all h-9 text-sm"
                                                 value={searchQuery}
                                                 onChange={(e) => setSearchQuery(e.target.value)}
                                                 onBlur={() => !searchQuery && setIsSearchOpen(false)}
@@ -186,7 +186,7 @@ function ProjectsContent() {
                                                     setSearchQuery('')
                                                     setIsSearchOpen(false)
                                                 }}
-                                                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-zinc-500 hover:text-zinc-300"
+                                                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground hover:text-foreground"
                                             >
                                                 <X className="h-3 w-3" />
                                             </button>
@@ -196,7 +196,7 @@ function ProjectsContent() {
                                             variant="ghost"
                                             size="icon"
                                             onClick={() => setIsSearchOpen(true)}
-                                            className="text-zinc-400 hover:text-white hover:bg-zinc-800 h-9 w-9"
+                                            className="text-muted-foreground hover:text-foreground hover:bg-accent h-9 w-9"
                                         >
                                             <Search className="h-4 w-4" />
                                         </Button>
@@ -208,14 +208,14 @@ function ProjectsContent() {
                                     variant="ghost"
                                     size="icon"
                                     onClick={() => setIsFilterOpen(!isFilterOpen)}
-                                    className={`transition-colors h-9 w-9 ${isFilterOpen || statusFilter ? 'text-indigo-400 bg-indigo-500/10' : 'text-zinc-400 hover:text-white hover:bg-zinc-800'}`}
+                                    className={`transition-colors h-9 w-9 ${isFilterOpen || statusFilter ? 'text-primary bg-primary/10' : 'text-muted-foreground hover:text-foreground hover:bg-accent'}`}
                                 >
                                     <Filter className="h-4 w-4" />
                                 </Button>
 
-                                <div className="h-6 w-px bg-zinc-800 mx-2" />
+                                <div className="h-6 w-px bg-border mx-2" />
 
-                                <Button asChild className="bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20 shadow-none h-9 text-sm px-4">
+                                <Button asChild className="bg-primary/10 text-primary hover:bg-primary/20 border border-primary/20 shadow-none h-9 text-sm px-4">
                                     <Link href="/projects/new">
                                         <Plus className="mr-2 h-4 w-4" />
                                         新規プロジェクト
@@ -225,40 +225,40 @@ function ProjectsContent() {
                         </div>
 
                         {/* Expandable Filter Bar (Inside Card) */}
-                        <div className={`overflow-hidden transition-all duration-300 ease-in-out bg-zinc-900/50 border-b border-white/5 ${isFilterOpen ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
+                        <div className={`overflow-hidden transition-all duration-300 ease-in-out bg-muted/30 border-b border-border ${isFilterOpen ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'}`}>
                             <div className="flex items-center gap-2 p-3 pl-6">
-                                <span className="text-xs text-zinc-500 mr-2">ステータス:</span>
+                                <span className="text-xs text-muted-foreground mr-2">ステータス:</span>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-zinc-700 hover:bg-zinc-800 transition-colors ${!statusFilter ? 'bg-zinc-800 text-white border-zinc-600' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-border hover:bg-accent transition-colors ${!statusFilter ? 'bg-accent text-foreground border-border' : 'text-muted-foreground'}`}
                                     onClick={() => setStatusFilter(null)}
                                 >
                                     すべて
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-indigo-500/30 hover:bg-indigo-500/20 transition-colors ${statusFilter === 'not_completed' ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-indigo-500/30 hover:bg-indigo-500/20 transition-colors ${statusFilter === 'not_completed' ? 'bg-indigo-500/20 text-indigo-600 border-indigo-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setStatusFilter('not_completed')}
                                 >
                                     完了以外
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-indigo-500/30 hover:bg-indigo-500/20 transition-colors ${statusFilter === 'production' ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-indigo-500/30 hover:bg-indigo-500/20 transition-colors ${statusFilter === 'production' ? 'bg-indigo-500/20 text-indigo-600 border-indigo-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setStatusFilter('production')}
                                 >
                                     制作チーム対応中
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-amber-500/30 hover:bg-amber-500/20 transition-colors ${statusFilter === 'review' ? 'bg-amber-500/20 text-amber-300 border-amber-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-amber-500/30 hover:bg-amber-500/20 transition-colors ${statusFilter === 'review' ? 'bg-amber-500/20 text-amber-600 border-amber-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setStatusFilter('review')}
                                 >
                                     クライアント様確認中
                                 </Badge>
                                 <Badge
                                     variant="outline"
-                                    className={`cursor-pointer px-3 py-1 border-emerald-500/30 hover:bg-emerald-500/20 transition-colors ${statusFilter === 'completed' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50' : 'text-zinc-400'}`}
+                                    className={`cursor-pointer px-3 py-1 border-emerald-500/30 hover:bg-emerald-500/20 transition-colors ${statusFilter === 'completed' ? 'bg-emerald-500/20 text-emerald-600 border-emerald-500/50' : 'text-muted-foreground'}`}
                                     onClick={() => setStatusFilter('completed')}
                                 >
                                     完了
@@ -269,25 +269,25 @@ function ProjectsContent() {
                         {/* Table */}
                         <div className="overflow-x-auto">
                             <Table>
-                                <TableHeader className="bg-zinc-900/50 border-b border-white/5">
+                                <TableHeader className="bg-muted/30 border-b border-border">
                                     <TableRow className="border-none hover:bg-transparent">
-                                        <TableHead className="text-zinc-500 font-medium pl-6 h-12">プロジェクト名</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">クライアント</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">ステータス</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">現在のフェーズ</TableHead>
-                                        <TableHead className="text-zinc-500 font-medium h-12">最終更新</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium pl-6 h-12">プロジェクト名</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">クライアント</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">ステータス</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">現在のフェーズ</TableHead>
+                                        <TableHead className="text-muted-foreground font-medium h-12">最終更新</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {isLoading ? (
                                         <TableRow>
-                                            <TableCell colSpan={5} className="h-32 text-center text-zinc-500">
+                                            <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
                                                 読み込み中...
                                             </TableCell>
                                         </TableRow>
                                     ) : filteredProjects.length === 0 ? (
                                         <TableRow>
-                                            <TableCell colSpan={5} className="h-32 text-center text-zinc-500">
+                                            <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
                                                 プロジェクトが見つかりません
                                             </TableCell>
                                         </TableRow>
@@ -295,23 +295,23 @@ function ProjectsContent() {
                                         filteredProjects.map((project) => (
                                             <TableRow
                                                 key={project.id}
-                                                className="border-b border-white/5 hover:bg-white/5 group cursor-pointer transition-all"
+                                                className="border-b border-border hover:bg-accent/50 group cursor-pointer transition-all"
                                                 onClick={() => router.push(`/projects/${project.id}`)}
                                             >
-                                                <TableCell className="font-medium text-white pl-6 py-4">
+                                                <TableCell className="font-medium text-foreground pl-6 py-4">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="p-2 rounded-lg bg-zinc-800/50 text-zinc-400 group-hover:text-indigo-400 group-hover:bg-indigo-500/10 transition-colors ring-1 ring-white/5">
+                                                        <div className="p-2 rounded-lg bg-muted text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors ring-1 ring-border">
                                                             <FileText className="h-4 w-4" />
                                                         </div>
-                                                        <span className="group-hover:text-indigo-400 transition-colors">{project.title}</span>
+                                                        <span className="group-hover:text-primary transition-colors">{project.title}</span>
                                                     </div>
                                                 </TableCell>
-                                                <TableCell className="text-zinc-300">{project.client_name}</TableCell>
+                                                <TableCell className="text-muted-foreground">{project.client_name}</TableCell>
                                                 <TableCell>{getStatusBadge(project.status)}</TableCell>
-                                                <TableCell className="text-zinc-300 text-sm">
+                                                <TableCell className="text-muted-foreground text-sm">
                                                     {getPhaseLabelJa(project.current_phase)}
                                                 </TableCell>
-                                                <TableCell className="text-zinc-500 text-sm">
+                                                <TableCell className="text-muted-foreground text-sm">
                                                     {new Date(project.updated_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                                                 </TableCell>
                                             </TableRow>

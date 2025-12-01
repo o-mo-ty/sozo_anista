@@ -34,16 +34,16 @@ export function ProjectProgressStepper({ currentPhase }: ProjectProgressStepperP
                     const isNearDue = step.date === today || step.date === '11/27' || step.date === '11/28' // Mock "near" logic
 
                     // Determine date color
-                    let dateColor = "text-zinc-600"
+                    let dateColor = "text-muted-foreground"
                     if (isCompleted) {
-                        dateColor = "text-zinc-500"
+                        dateColor = "text-muted-foreground/70"
                     } else if (isCurrent) {
-                        if (isPastDue) dateColor = "text-red-500 font-bold"
+                        if (isPastDue) dateColor = "text-destructive font-bold"
                         else if (isNearDue) dateColor = "text-orange-500 font-bold"
-                        else dateColor = "text-indigo-400 font-bold"
+                        else dateColor = "text-primary font-bold"
                     } else if (isFuture) {
                         // Future steps that are already past due (delayed project)
-                        if (isPastDue) dateColor = "text-red-400"
+                        if (isPastDue) dateColor = "text-destructive/80"
                     }
 
                     return (
@@ -55,9 +55,9 @@ export function ProjectProgressStepper({ currentPhase }: ProjectProgressStepperP
                                     index !== 0 && "-ml-4 pl-4", // Overlap and center correction
 
                                     // Colors
-                                    isCompleted && "bg-slate-800 text-slate-400 z-10",
+                                    isCompleted && "bg-muted text-muted-foreground z-10",
                                     isCurrent && "bg-gradient-to-r from-indigo-600 to-purple-600 text-white z-20 shadow-lg shadow-indigo-500/20",
-                                    isFuture && "bg-slate-900/50 text-slate-600 z-0 border-y border-r border-slate-800/50"
+                                    isFuture && "bg-card text-muted-foreground z-0 border-y border-r border-border"
                                 )}
                                 style={{
                                     clipPath: index === 0

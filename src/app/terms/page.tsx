@@ -7,17 +7,17 @@ import Link from 'next/link'
 
 export default function TermsPage() {
     return (
-        <div className="min-h-screen bg-zinc-950 text-zinc-300 font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen bg-background text-foreground font-sans selection:bg-primary/30">
             {/* Header */}
-            <header className="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-white/5">
+            <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
                 <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                        <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 border border-white/10">
+                        <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-primary/20 border border-border">
                             <Logo className="h-4 w-4" />
                         </div>
-                        <span className="font-bold text-white tracking-tight">SOZO Anime Studio</span>
+                        <span className="font-bold text-foreground tracking-tight">SOZO Anime Studio</span>
                     </div>
-                    <Button variant="ghost" asChild className="text-zinc-400 hover:text-white hover:bg-white/5">
+                    <Button variant="ghost" asChild className="text-muted-foreground hover:text-foreground hover:bg-accent">
                         <Link href="/login">
                             <ArrowLeft className="mr-2 h-4 w-4" />
                             ログイン画面に戻る
@@ -29,27 +29,27 @@ export default function TermsPage() {
             {/* Main Content */}
             <main className="pt-32 pb-20 px-6">
                 <div className="max-w-3xl mx-auto">
-                    <h1 className="text-3xl font-bold text-white mb-2">利用規約</h1>
-                    <p className="text-sm text-zinc-500 mb-12">最終更新日: 2025年11月29日</p>
+                    <h1 className="text-3xl font-bold text-foreground mb-2">利用規約</h1>
+                    <p className="text-sm text-muted-foreground mb-12">最終更新日: 2025年11月29日</p>
 
                     <div className="space-y-12 leading-relaxed">
                         <section>
-                            <h2 className="text-xl font-semibold text-white mb-4">第1条（適用）</h2>
+                            <h2 className="text-xl font-semibold text-foreground mb-4">第1条（適用）</h2>
                             <p>
                                 本規約は、SOZO Anime Studio（以下「当社」といいます。）が提供するアニメーション制作管理システム（以下「本サービス」といいます。）の利用に関する条件を定めるものです。本サービスを利用する全てのユーザー（以下「利用者」といいます。）は、本規約に同意したものとみなされます。
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-white mb-4">第2条（アカウント管理）</h2>
+                            <h2 className="text-xl font-semibold text-foreground mb-4">第2条（アカウント管理）</h2>
                             <p>
                                 利用者は、当社から発行または招待されたアカウント（メールアドレス、パスワード、OTP等を含みます。）を自己の責任において適切に管理するものとします。アカウント情報の漏洩や第三者による不正使用により生じた損害について、当社は一切の責任を負いません。
                             </p>
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-white mb-4">第3条（AI生成機能に関する特約）</h2>
-                            <ul className="list-disc pl-5 space-y-2 marker:text-zinc-600">
+                            <h2 className="text-xl font-semibold text-foreground mb-4">第3条（AI生成機能に関する特約）</h2>
+                            <ul className="list-disc pl-5 space-y-2 marker:text-muted-foreground">
                                 <li>
                                     本サービスは、OpenAI社等の第三者が提供する生成AI技術（API）を利用しています。
                                 </li>
@@ -63,8 +63,8 @@ export default function TermsPage() {
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-white mb-4">第4条（知的財産権）</h2>
-                            <ul className="list-disc pl-5 space-y-2 marker:text-zinc-600">
+                            <h2 className="text-xl font-semibold text-foreground mb-4">第4条（知的財産権）</h2>
+                            <ul className="list-disc pl-5 space-y-2 marker:text-muted-foreground">
                                 <li>
                                     本サービスを通じて生成された成果物の著作権その他一切の権利は、特段の定めがない限り、納品完了をもって利用者に帰属するものとします。
                                 </li>
@@ -75,9 +75,9 @@ export default function TermsPage() {
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-white mb-4">第5条（禁止事項）</h2>
+                            <h2 className="text-xl font-semibold text-foreground mb-4">第5条（禁止事項）</h2>
                             <p className="mb-4">利用者は、本サービスの利用にあたり、以下の行為をしてはなりません。</p>
-                            <ul className="list-disc pl-5 space-y-2 marker:text-zinc-600">
+                            <ul className="list-disc pl-5 space-y-2 marker:text-muted-foreground">
                                 <li>法令または公序良俗に違反する行為。</li>
                                 <li>犯罪行為に関連する行為。</li>
                                 <li>
@@ -89,7 +89,7 @@ export default function TermsPage() {
                         </section>
 
                         <section>
-                            <h2 className="text-xl font-semibold text-white mb-4">第6条（免責）</h2>
+                            <h2 className="text-xl font-semibold text-foreground mb-4">第6条（免責）</h2>
                             <p>
                                 当社は、本サービスの利用または利用不能により利用者に生じた損害（AI生成物の内容に起因するトラブルを含みます。）について、当社の故意または重過失による場合を除き、一切の責任を負わないものとします。また、当社が責任を負う場合であっても、その賠償額は、利用者が当社に支払った利用料金の直近1ヶ月分を上限とします。
                             </p>
@@ -99,9 +99,9 @@ export default function TermsPage() {
             </main>
 
             {/* Footer */}
-            <footer className="border-t border-white/5 py-12 bg-zinc-950">
+            <footer className="border-t border-border py-12 bg-background">
                 <div className="max-w-3xl mx-auto px-6 text-center">
-                    <p className="text-xs text-zinc-600">
+                    <p className="text-xs text-muted-foreground">
                         &copy; 2025 SOZO Anime Studio. All rights reserved.
                     </p>
                 </div>

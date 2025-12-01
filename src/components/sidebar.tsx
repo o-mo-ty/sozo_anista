@@ -24,6 +24,16 @@ import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Separator } from '@/components/ui/separator'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuLabel,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useTheme } from "next-themes"
+import { Sun, Moon, Monitor } from "lucide-react"
 
 interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
     className?: string
@@ -32,6 +42,7 @@ interface SidebarProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Sidebar({ className }: SidebarProps) {
     const pathname = usePathname()
     const { isCollapsed, toggleSidebar } = useSidebar()
+    const { setTheme } = useTheme()
 
     return (
         <div
@@ -49,10 +60,10 @@ export function Sidebar({ className }: SidebarProps) {
                         </div>
                         {!isCollapsed && (
                             <div className="flex flex-col overflow-hidden whitespace-nowrap">
-                                <span className="font-bold text-lg tracking-tight leading-none text-white">
+                                <span className="font-bold text-lg tracking-tight leading-none text-sidebar-foreground">
                                     SOZO
                                 </span>
-                                <span className="text-[10px] font-medium text-indigo-300 tracking-widest uppercase">
+                                <span className="text-[10px] font-medium text-muted-foreground tracking-widest uppercase">
                                     Anime Studio
                                 </span>
                             </div>
@@ -140,7 +151,7 @@ export function Sidebar({ className }: SidebarProps) {
                         size="sm"
                         onClick={toggleSidebar}
                         className={cn(
-                            "w-full mb-4 text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800/50",
+                            "w-full mb-4 text-muted-foreground hover:text-foreground hover:bg-accent",
                             isCollapsed ? "h-10 p-0" : "justify-center"
                         )}
                     >
@@ -154,26 +165,46 @@ export function Sidebar({ className }: SidebarProps) {
                         )}
                     </Button>
 
-                    <div className={cn(
-                        "flex items-center gap-3 p-2 rounded-lg bg-zinc-900/50 border border-zinc-800 transition-all duration-300",
-                        isCollapsed ? "justify-center flex-col p-1 border-none bg-transparent" : ""
-                    )}>
-                        <Avatar className="h-9 w-9 shrink-0">
-                            <AvatarImage src="/avatars/01.png" alt="@shadcn" />
-                            <AvatarFallback>PM</AvatarFallback>
-                        </Avatar>
-                        {!isCollapsed && (
-                            <>
-                                <div className="flex-1 overflow-hidden">
-                                    <p className="text-sm font-medium leading-none text-white truncate">Production Manager</p>
-                                    <p className="text-xs text-zinc-400 truncate">pm@sozo-anime.com</p>
-                                </div>
-                                <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-400 hover:text-white shrink-0">
-                                    <LogOut className="h-4 w-4" />
-                                </Button>
-                            </>
-                        )}
-                    </div>
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <div className={cn(
+                                "flex items-center gap-3 p-2 rounded-lg bg-sidebar-accent/50 border border-sidebar-border transition-all duration-300 cursor-pointer hover:bg-sidebar-accent",
+                                isCollapsed ? "justify-center flex-col p-1 border-none bg-transparent" : ""
+                            )}>
+                                <Avatar className="h-9 w-9 shrink-0">
+                                    <AvatarImage src="/avatars/01.png" alt="@shadcn" />
+                                    <AvatarFallback>PM</AvatarFallback>
+                                </Avatar>
+                                {!isCollapsed && (
+                                    <>
+                                        <div className="flex-1 overflow-hidden text-left">
+                                            <p className="text-sm font-medium leading-none text-sidebar-foreground truncate">Production Manager</p>
+                                            <p className="text-xs text-muted-foreground truncate">pm@sozo-anime.com</p>
+                                        </div>
+                                        <Settings className="h-4 w-4 text-muted-foreground" />
+                                    </>
+                                )}
+                            </div>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start" className="w-56" side={isCollapsed ? "right" : "top"} sideOffset={10}>
+                            <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => setTheme("light")}>
+                                <Sun className="mr-2 h-4 w-4" />
+                                <span>ライトモード</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem onClick={() => setTheme("dark")}>
+                                <Moon className="mr-2 h-4 w-4" />
+                                <span>ダークモード</span>
+                            </DropdownMenuItem>
+
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem className="text-destructive focus:text-destructive">
+                                <LogOut className="mr-2 h-4 w-4" />
+                                <span>ログアウト</span>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
                 </div>
             </div>
         </div>

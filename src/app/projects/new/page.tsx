@@ -29,8 +29,8 @@ export default function NewProjectPage() {
         <AppLayout>
             <div className="space-y-6">
                 <div>
-                    <h1 className="text-3xl font-bold tracking-tight text-white">新規プロジェクト作成</h1>
-                    <p className="text-zinc-400 mt-1">新しいアニメーション制作プロジェクトを開始します。</p>
+                    <h1 className="text-3xl font-bold tracking-tight text-foreground">新規プロジェクト作成</h1>
+                    <p className="text-muted-foreground mt-1">新しいアニメーション制作プロジェクトを開始します。</p>
                 </div>
 
                 <div className="max-w-4xl">
@@ -38,51 +38,51 @@ export default function NewProjectPage() {
                         {/* Basic Info Section */}
                         <div className="space-y-6">
                             <div className="space-y-2">
-                                <Label htmlFor="title" className="text-zinc-300">プロジェクト名 <span className="text-rose-500">*</span></Label>
+                                <Label htmlFor="title" className="text-foreground">プロジェクト名 <span className="text-rose-500">*</span></Label>
                                 <Input
                                     id="title"
                                     placeholder="例: エナジードリンクCM 2025春"
-                                    className="bg-zinc-900/50 border-zinc-800 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all h-11"
+                                    className="bg-background border-border focus:border-primary focus:ring-primary/20 transition-all h-11"
                                     required
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
-                                    <Label htmlFor="client" className="text-zinc-300">クライアント名 <span className="text-rose-500">*</span></Label>
+                                    <Label htmlFor="client" className="text-foreground">クライアント名 <span className="text-rose-500">*</span></Label>
                                     <Input
                                         id="client"
                                         placeholder="例: 株式会社SOZO"
-                                        className="bg-zinc-900/50 border-zinc-800 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all h-11"
+                                        className="bg-background border-border focus:border-primary focus:ring-primary/20 transition-all h-11"
                                         required
                                     />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="clientEmail" className="text-zinc-300">クライアントメールアドレス <span className="text-rose-500">*</span></Label>
+                                    <Label htmlFor="clientEmail" className="text-foreground">クライアントメールアドレス <span className="text-rose-500">*</span></Label>
                                     <Input
                                         id="clientEmail"
                                         type="email"
                                         multiple
                                         placeholder="例: client@example.com, manager@example.com"
-                                        className="bg-zinc-900/50 border-zinc-800 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all h-11"
+                                        className="bg-background border-border focus:border-primary focus:ring-primary/20 transition-all h-11"
                                         required
                                     />
-                                    <p className="text-xs text-zinc-500">カンマ区切りで複数のメールアドレスを入力できます。</p>
+                                    <p className="text-xs text-muted-foreground">カンマ区切りで複数のメールアドレスを入力できます。</p>
                                 </div>
                             </div>
 
                             <div className="space-y-2">
-                                <Label htmlFor="description" className="text-zinc-300">プロジェクト概要</Label>
+                                <Label htmlFor="description" className="text-foreground">プロジェクト概要</Label>
                                 <Textarea
                                     id="description"
                                     placeholder="プロジェクトの目的やターゲット層などを入力してください"
-                                    className="min-h-[150px] bg-zinc-900/50 border-zinc-800 focus:border-indigo-500 focus:ring-indigo-500/20 transition-all resize-none"
+                                    className="min-h-[150px] bg-background border-border focus:border-primary focus:ring-primary/20 transition-all resize-none"
                                 />
                             </div>
                         </div>
 
                         <div className="flex items-center gap-4 pt-4">
-                            <Button type="submit" className="bg-indigo-600 hover:bg-indigo-700 text-white min-w-[160px] h-11" disabled={isLoading}>
+                            <Button type="submit" className="bg-primary hover:bg-primary/90 text-primary-foreground min-w-[160px] h-11" disabled={isLoading}>
                                 {isLoading ? (
                                     <>
                                         <Sparkles className="mr-2 h-4 w-4 animate-spin" />
@@ -95,7 +95,7 @@ export default function NewProjectPage() {
                                     </>
                                 )}
                             </Button>
-                            <Button variant="ghost" type="button" asChild className="text-zinc-400 hover:text-white hover:bg-zinc-800 h-11">
+                            <Button variant="ghost" type="button" asChild className="text-muted-foreground hover:text-foreground hover:bg-accent h-11">
                                 <Link href="/">キャンセル</Link>
                             </Button>
                         </div>
