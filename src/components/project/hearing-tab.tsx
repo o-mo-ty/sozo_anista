@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Save, Sparkles } from 'lucide-react'
+import { Instagram, Save, Sparkles, Youtube } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
 
@@ -14,6 +14,12 @@ import { createClient } from '@/utils/supabase/client'
 interface HearingTabProps {
     projectId: string
 }
+
+const TikTokIcon = ({ className }: { className?: string }) => (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} xmlns="http://www.w3.org/2000/svg">
+        <path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z" />
+    </svg>
+)
 
 export function HearingTab({ projectId }: HearingTabProps) {
     const [isSaving, setIsSaving] = useState(false)
@@ -23,17 +29,21 @@ export function HearingTab({ projectId }: HearingTabProps) {
         // 1. プロジェクト概要
         title: '',
         purpose: '',
+        purposeCustom: '',
         aspectRatio: '',
         targetAge: '',
         targetGender: '',
         viewingHabit: '',
         device: '',
+
         length: '',
+        lengthCustom: '',
         // 2. コンセプト・メッセージ
         message: '',
         keywords: '',
         hook: '',
         emotionFlow: '',
+        emotionFlowCustom: '',
         finalEmotion: '',
         climaxMessage: '',
         conceptNotes: '',
@@ -44,13 +54,18 @@ export function HearingTab({ projectId }: HearingTabProps) {
         usp: '',
         // 4. ビジュアル・技術仕様
         animationStyle: '',
+        animationStyleCustom: '',
         characterDesign: '',
+        characterDesignCustom: '',
         brandColor: '',
         speed: '',
         narration: '',
+        narrationCustom: '',
         voiceTone: '',
+        voiceToneCustom: '',
         subtitles: '',
         bgm: '',
+        bgmCustom: '',
         sfx: '',
         forbiddenVisuals: '',
         // 5. プラットフォーム戦略
@@ -61,6 +76,7 @@ export function HearingTab({ projectId }: HearingTabProps) {
         platformOptimization: '',
         // 6. 視聴者行動設計
         action: '',
+        actionCustom: '',
         commentReaction: '',
         linkGuidance: '',
         cta: '',
@@ -75,6 +91,7 @@ export function HearingTab({ projectId }: HearingTabProps) {
         revisionLimit: '',
         checkTiming: '',
         format: '',
+        formatCustom: '',
         assets: '',
         // 9. AI利用・権利関係
         aiDisclosure: '',
@@ -84,6 +101,7 @@ export function HearingTab({ projectId }: HearingTabProps) {
         // 10. その他
         otherNotes: '',
         expectations: '',
+        expectationsCustom: '',
     })
 
     useEffect(() => {
@@ -97,7 +115,48 @@ export function HearingTab({ projectId }: HearingTabProps) {
                 .single()
 
             if (data && data.responses) {
-                setFormData(prev => ({ ...prev, ...data.responses }))
+                const responses = data.responses
+                const newState = { ...responses }
+
+                // Helper to handle custom fields
+                const handleCustomField = (key: string, validValues: string[]) => {
+                    const value = responses[key]
+                    if (value && !validValues.includes(value)) {
+                        newState[key + 'Custom'] = value
+                        newState[key] = 'other'
+                    }
+                }
+
+                // Handle length
+                handleCustomField('length', ['15', '30', '45', '60'])
+
+                // Handle other fields with 'other' option
+                // Note: We need to know the valid values for each field to distinguish "other" selection vs custom text
+                // But since we store the custom text directly in the field, if it's not one of the predefined keys, it's custom.
+                // However, the Select component expects specific values (e.g. 'ad_web', 'sns_organic').
+                // So if the loaded value is not in the list, we assume it's a custom value (previously entered as 'other').
+
+                const fieldOptions: Record<string, string[]> = {
+                    purpose: ['ad_web', 'sns_organic', 'presentation', 'training', 'event', 'website', 'brand_awareness', 'product_intro', 'recruit', 'engagement', 'viral'],
+                    emotionFlow: ['problem_solution', 'surprise_empathy', 'interest_action', 'story_emotion'],
+                    animationStyle: ['2d_hand', '2d_digital', '3d', 'motion_graphics', 'vfx'],
+                    characterDesign: ['simple', 'real', 'cute', 'cool'],
+                    narration: ['male', 'female', 'none'],
+                    voiceTone: ['20s_bright', '30s_calm', '40s_deep', 'child'],
+                    bgm: ['pop', 'rock', 'classic', 'electronic', 'acoustic', 'emotional', 'energetic'],
+                    action: ['like', 'share', 'follow', 'comment', 'visit', 'purchase'],
+                    format: ['mp4', 'mov', 'both'],
+                    expectations: ['quality', 'speed', 'communication', 'price', 'track_record']
+                }
+
+                Object.entries(fieldOptions).forEach(([key, options]) => {
+                    handleCustomField(key, options)
+                })
+
+                setFormData(prev => ({
+                    ...prev,
+                    ...newState
+                }))
             }
             setIsLoading(false)
         }
@@ -111,6 +170,30 @@ export function HearingTab({ projectId }: HearingTabProps) {
     const handleSave = async () => {
         setIsSaving(true)
         try {
+            // Prepare data to save
+            const dataToSave = { ...formData }
+
+            // Handle custom length
+            if (dataToSave.length === 'other') {
+                dataToSave.length = dataToSave.lengthCustom || 'その他'
+            }
+            delete (dataToSave as any).lengthCustom
+
+            // Handle other custom fields
+            const customFields = [
+                'purpose', 'emotionFlow', 'animationStyle', 'characterDesign',
+                'narration', 'voiceTone', 'bgm', 'action', 'format', 'expectations'
+            ]
+
+            customFields.forEach(key => {
+                if (dataToSave[key as keyof typeof dataToSave] === 'other') {
+                    // @ts-ignore
+                    dataToSave[key] = dataToSave[key + 'Custom'] || 'その他'
+                }
+                // @ts-ignore
+                delete dataToSave[key + 'Custom']
+            })
+
             // Check if exists
             const { data: existing } = await supabase
                 .from('hearing_sheets')
@@ -123,7 +206,7 @@ export function HearingTab({ projectId }: HearingTabProps) {
                 const { error: updateError } = await supabase
                     .from('hearing_sheets')
                     .update({
-                        responses: formData,
+                        responses: dataToSave,
                         updated_at: new Date().toISOString()
                     })
                     .eq('project_id', projectId)
@@ -133,7 +216,7 @@ export function HearingTab({ projectId }: HearingTabProps) {
                     .from('hearing_sheets')
                     .insert({
                         project_id: projectId,
-                        responses: formData,
+                        responses: dataToSave,
                         status: 'draft'
                     })
                 error = insertError
@@ -201,31 +284,72 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         <Select value={formData.purpose} onValueChange={(v) => handleChange('purpose', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="ad_web">広告（WEB広告、SNS広告など）</SelectItem>
-                                <SelectItem value="sns_organic">SNS投稿（オーガニック）</SelectItem>
-                                <SelectItem value="presentation">プレゼンテーション資料</SelectItem>
-                                <SelectItem value="training">研修・教育コンテンツ</SelectItem>
-                                <SelectItem value="event">イベント・展示会用</SelectItem>
-                                <SelectItem value="website">Webサイト掲載用</SelectItem>
-                                <SelectItem value="brand_awareness">ブランド認知向上</SelectItem>
-                                <SelectItem value="product_intro">商品・サービス紹介</SelectItem>
-                                <SelectItem value="recruit">採用・リクルート</SelectItem>
-                                <SelectItem value="engagement">顧客エンゲージメント向上</SelectItem>
-                                <SelectItem value="viral">バイラル拡散狙い</SelectItem>
+                                <SelectItem value="ad_web">Web/SNS広告 (認知拡大・獲得)</SelectItem>
+                                <SelectItem value="sns_organic">SNS運用 (ファン獲得・エンゲージメント)</SelectItem>
+                                <SelectItem value="presentation">プレゼンテーション・営業資料</SelectItem>
+                                <SelectItem value="training">社内研修・マニュアル</SelectItem>
+                                <SelectItem value="event">イベント・展示会・サイネージ</SelectItem>
+                                <SelectItem value="website">Webサイト・LP掲載</SelectItem>
+                                <SelectItem value="brand_awareness">ブランドイメージ向上 (ブランディング)</SelectItem>
+                                <SelectItem value="product_intro">商品・サービス紹介 (理解促進)</SelectItem>
+                                <SelectItem value="recruit">採用・リクルート (会社紹介)</SelectItem>
+                                <SelectItem value="engagement">顧客ロイヤリティ向上</SelectItem>
+                                <SelectItem value="viral">話題化・拡散狙い (バイラル)</SelectItem>
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.purpose === 'other' && (
+                            <Input
+                                placeholder="具体的な目的を入力してください"
+                                value={formData.purposeCustom || ''}
+                                onChange={(e) => handleChange('purposeCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>公開予定媒体（アスペクト比）</Label>
                         <Select value={formData.aspectRatio} onValueChange={(v) => handleChange('aspectRatio', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="16:9">16:9（YouTube、Webサイト、プレゼン画面用）</SelectItem>
-                                <SelectItem value="9:16">9:16（TikTok、Instagramリール、Shorts）</SelectItem>
-                                <SelectItem value="1:1">1:1（Instagramフィード投稿など）</SelectItem>
-                                <SelectItem value="4:5">4:5（Instagramフィード投稿など縦長）</SelectItem>
-                                <SelectItem value="undecided">決めていない/未定</SelectItem>
+                                <SelectItem value="16:9">
+                                    <div className="flex items-center gap-2">
+                                        <span className="font-medium">16:9</span>
+                                        <span className="text-zinc-400 text-xs bg-zinc-800 px-1.5 py-0.5 rounded">横動画</span>
+                                        <span className="text-zinc-500">（</span>
+                                        <Youtube className="h-4 w-4 text-[#FF0000]" />
+                                        <span className="text-zinc-500">YouTube、Webサイト等）</span>
+                                    </div>
+                                </SelectItem>
+                                <SelectItem value="9:16">
+                                    <div className="flex items-center gap-2">
+                                        <span className="font-medium">9:16</span>
+                                        <span className="text-zinc-400 text-xs bg-zinc-800 px-1.5 py-0.5 rounded">縦動画</span>
+                                        <span className="text-zinc-500">（</span>
+                                        <TikTokIcon className="h-4 w-4 text-white" />
+                                        <Instagram className="h-4 w-4 text-[#E1306C]" />
+                                        <span className="text-zinc-500">TikTok、リール、Shorts等）</span>
+                                    </div>
+                                </SelectItem>
+                                <SelectItem value="1:1">
+                                    <div className="flex items-center gap-2">
+                                        <span className="font-medium">1:1</span>
+                                        <span className="text-zinc-400 text-xs bg-zinc-800 px-1.5 py-0.5 rounded">正方形</span>
+                                        <span className="text-zinc-500">（</span>
+                                        <Instagram className="h-4 w-4 text-[#E1306C]" />
+                                        <span className="text-zinc-500">フィード投稿等）</span>
+                                    </div>
+                                </SelectItem>
+                                <SelectItem value="4:5">
+                                    <div className="flex items-center gap-2">
+                                        <span className="font-medium">4:5</span>
+                                        <span className="text-zinc-400 text-xs bg-zinc-800 px-1.5 py-0.5 rounded">縦長</span>
+                                        <span className="text-zinc-500">（</span>
+                                        <Instagram className="h-4 w-4 text-[#E1306C]" />
+                                        <span className="text-zinc-500">フィード投稿等）</span>
+                                    </div>
+                                </SelectItem>
+
                             </SelectContent>
                         </Select>
                     </div>
@@ -255,15 +379,17 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         </Select>
                     </div>
                     <div className="space-y-2">
-                        <Label>視聴習慣</Label>
+                        <Label>想定視聴シチュエーション</Label>
                         <Select value={formData.viewingHabit} onValueChange={(v) => handleChange('viewingHabit', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="morning">朝</SelectItem>
-                                <SelectItem value="lunch">昼休み</SelectItem>
-                                <SelectItem value="night">夜</SelectItem>
-                                <SelectItem value="bedtime">就寝前</SelectItem>
-                                <SelectItem value="any">特に考慮不要</SelectItem>
+                                <SelectItem value="morning">通勤・通学中の隙間時間</SelectItem>
+                                <SelectItem value="lunch">昼休み・休憩中</SelectItem>
+                                <SelectItem value="night">帰宅後のリラックスタイム</SelectItem>
+                                <SelectItem value="bedtime">就寝前のダラダラ見</SelectItem>
+                                <SelectItem value="work">業務中・デスクワーク中</SelectItem>
+                                <SelectItem value="event">イベント会場・店頭など</SelectItem>
+                                <SelectItem value="any">特に指定なし</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -272,25 +398,41 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         <Select value={formData.device} onValueChange={(v) => handleChange('device', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="mobile">主にスマホ</SelectItem>
-                                <SelectItem value="tablet_mix">タブレット併用</SelectItem>
-                                <SelectItem value="pc_mix">PC併用</SelectItem>
-                                <SelectItem value="any">特に考慮不要</SelectItem>
+                                <SelectItem value="mobile">スマートフォン (縦持ち・手軽さ重視)</SelectItem>
+                                <SelectItem value="tablet_mix">タブレット・PC (じっくり視聴)</SelectItem>
+                                <SelectItem value="pc_mix">PC・ビジネス環境 (オフィス等)</SelectItem>
+                                <SelectItem value="tv">テレビ (リビングでの視聴)</SelectItem>
+                                <SelectItem value="any">特に指定なし</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
                     <div className="space-y-2">
                         <Label>希望の長さ</Label>
-                        <Select value={formData.length} onValueChange={(v) => handleChange('length', v)}>
-                            <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="15s">15秒</SelectItem>
-                                <SelectItem value="30s">30秒</SelectItem>
-                                <SelectItem value="45s">45秒</SelectItem>
-                                <SelectItem value="60s">60秒</SelectItem>
-                                <SelectItem value="other">その他</SelectItem>
-                            </SelectContent>
-                        </Select>
+                        <div className="flex gap-2 items-center">
+                            <Select value={formData.length} onValueChange={(v) => handleChange('length', v)}>
+                                <SelectTrigger className="bg-zinc-950/50 border-zinc-800 w-[180px]"><SelectValue placeholder="選択してください" /></SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="15">15秒</SelectItem>
+                                    <SelectItem value="30">30秒</SelectItem>
+                                    <SelectItem value="45">45秒</SelectItem>
+                                    <SelectItem value="60">60秒</SelectItem>
+                                    <SelectItem value="other">その他 (秒数指定)</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            {formData.length === 'other' && (
+                                <div className="flex items-center gap-2 flex-1">
+                                    <Input
+                                        type="number"
+                                        placeholder="90"
+                                        value={formData.lengthCustom || ''}
+                                        onChange={(e) => handleChange('lengthCustom', e.target.value)}
+                                        className="bg-zinc-950/50 border-zinc-800"
+                                        min="1"
+                                    />
+                                    <span className="text-zinc-400 text-sm whitespace-nowrap">秒</span>
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </CardContent>
             </Card>
@@ -303,37 +445,71 @@ export function HearingTab({ projectId }: HearingTabProps) {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label>伝えたいメッセージやストーリー</Label>
-                        <Textarea placeholder="メインメッセージ" value={formData.message} onChange={(e) => handleChange('message', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Textarea
+                            placeholder="例: この商品は、忙しい朝でも手軽に栄養が取れることを伝えたい。主人公が商品を使って笑顔になるストーリー。"
+                            value={formData.message}
+                            onChange={(e) => handleChange('message', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800 min-h-[80px]"
+                        />
                     </div>
                     <div className="grid gap-4 md:grid-cols-2">
                         <div className="space-y-2">
                             <Label>追加したいキーワードやテーマ</Label>
-                            <Input value={formData.keywords} onChange={(e) => handleChange('keywords', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                            <Input
+                                placeholder="例: 時短, 健康, 美味しい, スタイリッシュ"
+                                value={formData.keywords}
+                                onChange={(e) => handleChange('keywords', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800"
+                            />
                         </div>
                         <div className="space-y-2">
                             <Label>フック要素（最初の3秒）の要望</Label>
-                            <Input value={formData.hook} onChange={(e) => handleChange('hook', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                            <Input
+                                placeholder="例: 冒頭で「朝ごはん、諦めていませんか？」と問いかける"
+                                value={formData.hook}
+                                onChange={(e) => handleChange('hook', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800"
+                            />
                         </div>
                         <div className="space-y-2">
                             <Label>想定している感情の流れ</Label>
                             <Select value={formData.emotionFlow} onValueChange={(v) => handleChange('emotionFlow', v)}>
                                 <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="surprise_empathy">驚き→共感→満足</SelectItem>
-                                    <SelectItem value="question_understanding">疑問→理解→納得</SelectItem>
-                                    <SelectItem value="interest_emotion">関心→感動→行動意欲</SelectItem>
+                                    <SelectItem value="problem_solution">課題提起 (悩み) → 解決策提示 → 納得・安心</SelectItem>
+                                    <SelectItem value="surprise_empathy">驚き (インパクト) → 共感 → 好きになる</SelectItem>
+                                    <SelectItem value="interest_action">興味付け → 詳細説明 → 欲しい・行きたい (行動)</SelectItem>
+                                    <SelectItem value="story_emotion">物語への没入 → 感動・高揚感 → 余韻</SelectItem>
                                     <SelectItem value="other">その他</SelectItem>
                                 </SelectContent>
                             </Select>
+                            {formData.emotionFlow === 'other' && (
+                                <Input
+                                    placeholder="具体的な感情の流れを入力してください"
+                                    value={formData.emotionFlowCustom || ''}
+                                    onChange={(e) => handleChange('emotionFlowCustom', e.target.value)}
+                                    className="bg-zinc-950/50 border-zinc-800 mt-2"
+                                />
+                            )}
                         </div>
                         <div className="space-y-2">
                             <Label>視聴者に最終的に感じてほしい感情</Label>
-                            <Input value={formData.finalEmotion} onChange={(e) => handleChange('finalEmotion', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                            <Input
+                                placeholder="例: 「これなら私にもできそう」という期待感"
+                                value={formData.finalEmotion}
+                                onChange={(e) => handleChange('finalEmotion', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800"
+                            />
                         </div>
                     </div>
                     <div className="space-y-2">
                         <Label>クライマックスで最も伝えたいメッセージ</Label>
-                        <Input value={formData.climaxMessage} onChange={(e) => handleChange('climaxMessage', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Input
+                            placeholder="例: 今すぐ始めよう、〇〇生活"
+                            value={formData.climaxMessage}
+                            onChange={(e) => handleChange('climaxMessage', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800"
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label>このセクションについて（備考）</Label>
@@ -350,20 +526,40 @@ export function HearingTab({ projectId }: HearingTabProps) {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label>参考にしたい類似動画（3-5本のURL）</Label>
-                        <Textarea value={formData.referenceUrls} onChange={(e) => handleChange('referenceUrls', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Textarea
+                            placeholder="例: https://youtube.com/watch?v=..., https://instagram.com/p/..."
+                            value={formData.referenceUrls}
+                            onChange={(e) => handleChange('referenceUrls', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800"
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label>絶対に避けたい表現や演出</Label>
-                        <Input value={formData.avoidExpressions} onChange={(e) => handleChange('avoidExpressions', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Input
+                            placeholder="例: 暴力的な表現、過度に派手な演出、競合他社を貶めるような表現"
+                            value={formData.avoidExpressions}
+                            onChange={(e) => handleChange('avoidExpressions', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800"
+                        />
                     </div>
                     <div className="grid gap-4 md:grid-cols-2">
                         <div className="space-y-2">
                             <Label>競合他社との差別化ポイント</Label>
-                            <Input value={formData.differentiation} onChange={(e) => handleChange('differentiation', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                            <Input
+                                placeholder="例: 他社よりも親しみやすいキャラクター、分かりやすい解説"
+                                value={formData.differentiation}
+                                onChange={(e) => handleChange('differentiation', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800"
+                            />
                         </div>
                         <div className="space-y-2">
-                            <Label>ブランドの独自性・強み</Label>
-                            <Input value={formData.usp} onChange={(e) => handleChange('usp', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                            <Label>ブランドの独自性・強み (USP)</Label>
+                            <Input
+                                placeholder="例: 業界No.1のシェア、創業100年の信頼、特許技術"
+                                value={formData.usp}
+                                onChange={(e) => handleChange('usp', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800"
+                            />
                         </div>
                     </div>
                 </CardContent>
@@ -380,14 +576,22 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         <Select value={formData.animationStyle} onValueChange={(v) => handleChange('animationStyle', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="2d_hand">2D手描き風</SelectItem>
-                                <SelectItem value="2d_digital">2Dデジタル</SelectItem>
-                                <SelectItem value="3d">3D</SelectItem>
-                                <SelectItem value="motion_graphics">モーショングラフィックス</SelectItem>
-                                <SelectItem value="vfx">実写合成</SelectItem>
+                                <SelectItem value="2d_hand">2D手描き風 (温かみ・親しみ)</SelectItem>
+                                <SelectItem value="2d_digital">2Dデジタル (クリア・現代的)</SelectItem>
+                                <SelectItem value="3d">3D (立体的・リッチ)</SelectItem>
+                                <SelectItem value="motion_graphics">モーショングラフィックス (図形・文字の動き)</SelectItem>
+                                <SelectItem value="vfx">実写合成 (実写 + アニメ)</SelectItem>
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.animationStyle === 'other' && (
+                            <Input
+                                placeholder="具体的なスタイルを入力してください"
+                                value={formData.animationStyleCustom || ''}
+                                onChange={(e) => handleChange('animationStyleCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>キャラクターデザイン</Label>
@@ -401,10 +605,23 @@ export function HearingTab({ projectId }: HearingTabProps) {
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.characterDesign === 'other' && (
+                            <Input
+                                placeholder="具体的なデザインを入力してください"
+                                value={formData.characterDesignCustom || ''}
+                                onChange={(e) => handleChange('characterDesignCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>メインカラー・ブランドカラー</Label>
-                        <Input value={formData.brandColor} onChange={(e) => handleChange('brandColor', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Input
+                            placeholder="例: メインは青(#0000FF)、アクセントに黄色"
+                            value={formData.brandColor}
+                            onChange={(e) => handleChange('brandColor', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800"
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label>アニメーションの速度感</Label>
@@ -429,19 +646,35 @@ export function HearingTab({ projectId }: HearingTabProps) {
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.narration === 'other' && (
+                            <Input
+                                placeholder="具体的な要望を入力してください"
+                                value={formData.narrationCustom || ''}
+                                onChange={(e) => handleChange('narrationCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>ナレーション声優の年齢・トーン</Label>
                         <Select value={formData.voiceTone} onValueChange={(v) => handleChange('voiceTone', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="20s_bright">20代明るい</SelectItem>
-                                <SelectItem value="30s_calm">30代落ち着いた</SelectItem>
-                                <SelectItem value="40s_deep">40代以上重厚</SelectItem>
-                                <SelectItem value="child">子供っぽい</SelectItem>
+                                <SelectItem value="20s_bright">20代・明るく元気</SelectItem>
+                                <SelectItem value="30s_calm">30代・落ち着いた信頼感</SelectItem>
+                                <SelectItem value="40s_deep">40代以上・重厚で説得力あり</SelectItem>
+                                <SelectItem value="child">子供・可愛らしい</SelectItem>
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.voiceTone === 'other' && (
+                            <Input
+                                placeholder="具体的なトーンを入力してください"
+                                value={formData.voiceToneCustom || ''}
+                                onChange={(e) => handleChange('voiceToneCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>字幕・テキストオーバーレイ</Label>
@@ -460,16 +693,24 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         <Select value={formData.bgm} onValueChange={(v) => handleChange('bgm', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="pop">ポップ</SelectItem>
-                                <SelectItem value="rock">ロック</SelectItem>
-                                <SelectItem value="classic">クラシック</SelectItem>
-                                <SelectItem value="electronic">エレクトロニック</SelectItem>
-                                <SelectItem value="acoustic">アコースティック</SelectItem>
-                                <SelectItem value="emotional">エモーショナル</SelectItem>
-                                <SelectItem value="energetic">エネルギッシュ</SelectItem>
+                                <SelectItem value="pop">ポップ (明るい・楽しい)</SelectItem>
+                                <SelectItem value="rock">ロック (激しい・疾走感)</SelectItem>
+                                <SelectItem value="classic">クラシック (優雅・格調高い)</SelectItem>
+                                <SelectItem value="electronic">エレクトロニック (先進的・クール)</SelectItem>
+                                <SelectItem value="acoustic">アコースティック (自然・穏やか)</SelectItem>
+                                <SelectItem value="emotional">エモーショナル (感動的)</SelectItem>
+                                <SelectItem value="energetic">エネルギッシュ (力強い)</SelectItem>
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.bgm === 'other' && (
+                            <Input
+                                placeholder="具体的なジャンルや雰囲気を入力してください"
+                                value={formData.bgmCustom || ''}
+                                onChange={(e) => handleChange('bgmCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>効果音</Label>
@@ -485,7 +726,12 @@ export function HearingTab({ projectId }: HearingTabProps) {
                     </div>
                     <div className="space-y-2">
                         <Label>使用禁止な色彩・デザイン要素</Label>
-                        <Input value={formData.forbiddenVisuals} onChange={(e) => handleChange('forbiddenVisuals', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Input
+                            placeholder="例: 暗い色使い、実際の人物の写真、赤色は警告色なのでNG"
+                            value={formData.forbiddenVisuals}
+                            onChange={(e) => handleChange('forbiddenVisuals', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800"
+                        />
                     </div>
                 </CardContent>
             </Card>
@@ -516,8 +762,8 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         <Select value={formData.postStrategy} onValueChange={(v) => handleChange('postStrategy', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="simultaneous">同時投稿</SelectItem>
-                                <SelectItem value="sequential">順次投稿</SelectItem>
+                                <SelectItem value="simultaneous">同時投稿 (一斉公開)</SelectItem>
+                                <SelectItem value="sequential">順次投稿 (プラットフォームごとに時期をずらす)</SelectItem>
                                 <SelectItem value="single">一つのプラットフォームのみ</SelectItem>
                             </SelectContent>
                         </Select>
@@ -571,15 +817,23 @@ export function HearingTab({ projectId }: HearingTabProps) {
                         <Select value={formData.action} onValueChange={(v) => handleChange('action', v)}>
                             <SelectTrigger className="bg-zinc-950/50 border-zinc-800"><SelectValue placeholder="選択してください" /></SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="like">いいね</SelectItem>
-                                <SelectItem value="share">シェア</SelectItem>
-                                <SelectItem value="follow">フォロー</SelectItem>
-                                <SelectItem value="comment">コメント</SelectItem>
-                                <SelectItem value="visit">サイト訪問</SelectItem>
-                                <SelectItem value="purchase">商品購入</SelectItem>
+                                <SelectItem value="like">いいね (共感)</SelectItem>
+                                <SelectItem value="share">シェア (拡散)</SelectItem>
+                                <SelectItem value="follow">フォロー (継続視聴)</SelectItem>
+                                <SelectItem value="comment">コメント (ファン化)</SelectItem>
+                                <SelectItem value="visit">サイト訪問 (詳細確認)</SelectItem>
+                                <SelectItem value="purchase">商品購入 (コンバージョン)</SelectItem>
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.action === 'other' && (
+                            <Input
+                                placeholder="具体的なアクションを入力してください"
+                                value={formData.actionCustom || ''}
+                                onChange={(e) => handleChange('actionCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>コメント欄で期待する反応</Label>
@@ -649,7 +903,12 @@ export function HearingTab({ projectId }: HearingTabProps) {
                     </div>
                     <div className="space-y-2">
                         <Label>商標・権利関係の注意事項</Label>
-                        <Input value={formData.trademarkNotes} onChange={(e) => handleChange('trademarkNotes', e.target.value)} className="bg-zinc-950/50 border-zinc-800" />
+                        <Input
+                            placeholder="例: 商品名には必ず®をつける、他社キャラクターの映り込みNG"
+                            value={formData.trademarkNotes}
+                            onChange={(e) => handleChange('trademarkNotes', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800"
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label>二次利用・転用の可能性</Label>
@@ -734,6 +993,14 @@ export function HearingTab({ projectId }: HearingTabProps) {
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.format === 'other' && (
+                            <Input
+                                placeholder="具体的な形式を入力してください"
+                                value={formData.formatCustom || ''}
+                                onChange={(e) => handleChange('formatCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                     <div className="space-y-2">
                         <Label>追加素材制作の可能性</Label>
@@ -811,7 +1078,12 @@ export function HearingTab({ projectId }: HearingTabProps) {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label>特記事項・その他要望</Label>
-                        <Textarea value={formData.otherNotes} onChange={(e) => handleChange('otherNotes', e.target.value)} className="bg-zinc-950/50 border-zinc-800 min-h-[100px]" />
+                        <Textarea
+                            placeholder="例: 連絡手段はChatwork希望、定例ミーティングを週1回実施したい"
+                            value={formData.otherNotes}
+                            onChange={(e) => handleChange('otherNotes', e.target.value)}
+                            className="bg-zinc-950/50 border-zinc-800 min-h-[100px]"
+                        />
                     </div>
                     <div className="space-y-2">
                         <Label>制作会社への期待・重視する点</Label>
@@ -826,6 +1098,14 @@ export function HearingTab({ projectId }: HearingTabProps) {
                                 <SelectItem value="other">その他</SelectItem>
                             </SelectContent>
                         </Select>
+                        {formData.expectations === 'other' && (
+                            <Input
+                                placeholder="具体的な期待を入力してください"
+                                value={formData.expectationsCustom || ''}
+                                onChange={(e) => handleChange('expectationsCustom', e.target.value)}
+                                className="bg-zinc-950/50 border-zinc-800 mt-2"
+                            />
+                        )}
                     </div>
                 </CardContent>
             </Card>

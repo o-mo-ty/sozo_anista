@@ -75,7 +75,7 @@
 - **profiles** (ユーザー情報):
   - `id`: UUID (Primary Key)
   - `email`: TEXT (Unique)
-  - `role`: TEXT ('pm' | 'creator' | 'client')
+  - `role`: TEXT ('pm' | 'creator' | 'client')  
   - `full_name`: TEXT
   - `company_name`: TEXT
   - `created_at`: TIMESTAMP WITH TIME ZONE

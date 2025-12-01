@@ -21,7 +21,7 @@ export function ProjectProgressStepper({ currentPhase }: ProjectProgressStepperP
 
     return (
         <div className="w-full overflow-x-auto pb-6">
-            <div className="flex min-w-max">
+            <div className="flex w-full">
                 {STEPS.map((step, index) => {
                     const isCompleted = step.id < currentPhase
                     const isCurrent = step.id === currentPhase
@@ -47,13 +47,12 @@ export function ProjectProgressStepper({ currentPhase }: ProjectProgressStepperP
                     }
 
                     return (
-                        <div key={step.id} className="relative flex flex-col items-center group">
+                        <div key={step.id} className="relative flex flex-col items-center group flex-1 min-w-[100px]">
                             <div
                                 className={cn(
-                                    "relative flex items-center justify-center h-12 px-8 min-w-[140px] transition-all duration-300",
+                                    "relative flex items-center justify-center h-12 px-2 w-full transition-all duration-300",
                                     // Base shape styles using clip-path for chevron effect
-                                    "first:pl-6 last:pr-6",
-                                    index !== 0 && "-ml-4", // Overlap
+                                    index !== 0 && "-ml-4 pl-4", // Overlap and center correction
 
                                     // Colors
                                     isCompleted && "bg-slate-800 text-slate-400 z-10",
@@ -68,10 +67,10 @@ export function ProjectProgressStepper({ currentPhase }: ProjectProgressStepperP
                                             : 'polygon(1rem 0, calc(100% - 1rem) 0, 100% 50%, calc(100% - 1rem) 100%, 1rem 100%, 0 50%)'
                                 }}
                             >
-                                <div className="flex items-center gap-2 z-10">
-                                    {isCompleted && <Check className="w-4 h-4" />}
+                                <div className="flex items-center gap-2 z-10 justify-center w-full">
+                                    {isCompleted && <Check className="w-4 h-4 flex-shrink-0" />}
                                     <span className={cn(
-                                        "text-sm font-bold whitespace-nowrap",
+                                        "text-sm font-bold whitespace-nowrap overflow-hidden text-ellipsis",
                                         isCurrent ? "text-white" : "text-inherit"
                                     )}>
                                         {step.label}
@@ -82,7 +81,8 @@ export function ProjectProgressStepper({ currentPhase }: ProjectProgressStepperP
                             {/* Date Display */}
                             <div className={cn(
                                 "absolute -bottom-6 text-xs font-mono transition-colors duration-300",
-                                dateColor
+                                dateColor,
+                                index !== 0 && "-ml-2" // Center correction to match text
                             )}>
                                 {step.date}
                             </div>

@@ -8,26 +8,38 @@ import { Check, Edit2, Sparkles, Save } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { Label } from '@/components/ui/label'
+import ReactMarkdown from 'react-markdown'
+import remarkBreaks from 'remark-breaks'
 
 // Mock data for scenarios (fallback)
 const MOCK_SCENARIOS = [
     {
         id: 'option_a',
-        title: '案A: エネルギッシュ & スピード感',
-        content: '主人公がパルクールのような動きで障害物を避けながら街を疾走する。手にはエナジードリンクが光っている。一口飲むと、ビルの屋上を飛び越える。空中でカメラが彼の周りを回転する。',
-        tags: ['アクション', 'ハイエナジー', '都会的'],
+        title: 'SPARKSHOT Energy 構成案',
+        content: `# 1. コンテ概要
+
+**CM名**：SPARKSHOT Energy「一瞬で、全開。」
+**制作時間**：15秒
+**放送媒体**：TV/Web/SNS（16:9基準／9:16トリミング対応）
+
+---
+
+## ターゲットオーディエンス
+
+**主要ターゲット**：18-29歳／男女／大学生・若手社会人・ゲーマー・クリエイター志向
+**副次ターゲット**：30-39歳の忙しいビジネスパーソン、eスポーツ視聴者
+**視聴環境**：スマホ縦持ち・SNS自動再生、通勤中イヤホン視聴、TV家内視聴
+**感情的訴求点**：「今すぐスイッチが入る」期待感と高揚感`,
     },
     {
         id: 'option_b',
-        title: '案B: エモーショナル & 雰囲気重視',
+        title: 'エモーショナル & 雰囲気重視',
         content: '雨の夜。主人公はデスクで疲れ切っている。ふとエナジードリンクに目をやる。一口飲むと、雨が止み、朝日が昇る。彼は微笑み、新たな集中力で仕事に戻る。',
-        tags: ['エモーショナル', 'シネマティック', '集中'],
     },
     {
         id: 'option_c',
-        title: '案C: 抽象的 & サイケデリック',
+        title: '抽象的 & サイケデリック',
         content: '缶が開くと、カラフルな液体がドラゴンの姿に変わる。主人公はそのドラゴンに乗ってネオンのトンネルを抜ける。世界が色彩で爆発する。最後にロゴが表示される。',
-        tags: ['抽象的', 'ビジュアル重視', 'クリエイティブ'],
     },
 ]
 
@@ -241,9 +253,9 @@ export function ScenarioTab({ projectId }: ScenarioTabProps) {
                                 </div>
 
                                 <div className="flex-1">
-                                    <p className={`text-sm leading-relaxed transition-colors ${isSelected ? 'text-zinc-300' : 'text-zinc-400 group-hover:text-zinc-300'}`}>
-                                        {scenario.content}
-                                    </p>
+                                    <div className={`text-sm leading-relaxed transition-colors prose prose-invert prose-sm max-w-none ${isSelected ? 'text-zinc-300' : 'text-zinc-400 group-hover:text-zinc-300'}`}>
+                                        <ReactMarkdown remarkPlugins={[remarkBreaks]}>{scenario.content}</ReactMarkdown>
+                                    </div>
                                 </div>
 
                                 <div className={`mt-6 pt-4 border-t transition-colors ${isSelected ? 'border-indigo-500/20' : 'border-white/5'}`}>
