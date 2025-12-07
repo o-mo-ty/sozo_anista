@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, Clock, Edit2, FileEdit, FileText, Film, LayoutGrid, MoreHorizontal, Send } from 'lucide-react'
+import { AlertCircle, ArrowLeft, ArrowRight, Calendar, CheckCircle2, Clock, Edit2, FileEdit, FileText, Film, LayoutGrid, Link as LinkIcon, MoreHorizontal, Send } from 'lucide-react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
@@ -14,6 +14,8 @@ import { WorkspaceTab } from '@/components/project/workspace-tab'
 import { HearingTab } from '@/components/project/hearing-tab'
 import { ProjectProgressStepper } from '@/components/project/project-progress-stepper'
 import { PageHeader } from '@/components/page-header'
+import { ScheduleTab } from '@/components/project/schedule-tab'
+import { LinksTab } from '@/components/project/links-tab'
 
 // Mock data for development
 const MOCK_PROJECT = {
@@ -175,6 +177,14 @@ export default function ProjectDetailPage() {
                         <Film className="mr-2 h-4 w-4" />
                         ワークスペース
                     </TabsTrigger>
+                    <TabsTrigger value="schedule" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        スケジュール
+                    </TabsTrigger>
+                    <TabsTrigger value="links" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
+                        <LinkIcon className="mr-2 h-4 w-4" />
+                        リンク集
+                    </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview" className="space-y-6">
@@ -230,6 +240,14 @@ export default function ProjectDetailPage() {
 
                 <TabsContent value="workspace">
                     <WorkspaceTab projectId={MOCK_PROJECT.id} />
+                </TabsContent>
+
+                <TabsContent value="schedule">
+                    <ScheduleTab projectId={MOCK_PROJECT.id} />
+                </TabsContent>
+
+                <TabsContent value="links">
+                    <LinksTab projectId={MOCK_PROJECT.id} />
                 </TabsContent>
             </Tabs>
         </AppLayout>

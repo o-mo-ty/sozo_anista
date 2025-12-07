@@ -82,9 +82,9 @@ export function Sidebar({ className }: SidebarProps) {
                             )}
                         >
                             <Link href="/">
-                                <LayoutDashboard className={cn("transition-all", isCollapsed ? "h-6 w-6 mb-1" : "mr-2 h-4 w-4")} />
+                                <Home className={cn("transition-all", isCollapsed ? "h-6 w-6 mb-1" : "mr-2 h-4 w-4")} />
                                 <span className={cn("transition-all", isCollapsed ? "text-[10px] leading-tight text-center" : "")}>
-                                    {isCollapsed ? <>ダッシュ<br />ボード</> : "ダッシュボード"}
+                                    {isCollapsed ? <>ホーム</> : "ホーム"}
                                 </span>
                             </Link>
                         </Button>
