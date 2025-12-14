@@ -159,6 +159,17 @@ export default function ProjectDetailPage() {
                 )}
             </div>
 
+            <Card className="bg-card/50 border-border backdrop-blur-sm mb-6">
+                <CardHeader>
+                    <CardTitle>進捗状況</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <div className="mt-2">
+                        <ProjectProgressStepper currentPhase={MOCK_PROJECT.current_phase} />
+                    </div>
+                </CardContent>
+            </Card>
+
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
                 <TabsList className="bg-muted/50 border border-border p-1 backdrop-blur-sm">
                     <TabsTrigger value="overview" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
@@ -189,16 +200,6 @@ export default function ProjectDetailPage() {
 
                 <TabsContent value="overview" className="space-y-6">
                     <div className="space-y-6">
-                        <Card className="bg-card/50 border-border backdrop-blur-sm">
-                            <CardHeader>
-                                <CardTitle>進捗状況</CardTitle>
-                            </CardHeader>
-                            <CardContent>
-                                <div className="mt-2">
-                                    <ProjectProgressStepper currentPhase={MOCK_PROJECT.current_phase} />
-                                </div>
-                            </CardContent>
-                        </Card>
 
                         <Card className="bg-card/50 border-border backdrop-blur-sm">
                             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
