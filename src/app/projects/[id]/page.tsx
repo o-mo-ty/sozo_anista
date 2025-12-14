@@ -5,14 +5,18 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { AlertCircle, ArrowLeft, ArrowRight, Calendar, CheckCircle2, Clock, Edit2, FileEdit, FileText, Film, LayoutGrid, Link as LinkIcon, MoreHorizontal, Send } from 'lucide-react'
+import {
+    AlertCircle, ArrowLeft, ArrowRight, Calendar, CheckCircle2, Clock,
+    Edit2, FileEdit, FileText, Film, LayoutGrid, Link as LinkIcon,
+    MoreHorizontal, Send, Activity
+} from 'lucide-react'
 import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import { ScenarioTab } from '@/components/project/scenario-tab'
 import { WorkspaceTab } from '@/components/project/workspace-tab'
 import { HearingTab } from '@/components/project/hearing-tab'
-import { ProjectProgressStepper } from '@/components/project/project-progress-stepper'
+import { ProjectProgressStepper, STEPS } from '@/components/project/project-progress-stepper'
 import { PageHeader } from '@/components/page-header'
 import { ScheduleTab } from '@/components/project/schedule-tab'
 import { LinksTab } from '@/components/project/links-tab'
@@ -45,58 +49,7 @@ export default function ProjectDetailPage() {
         }
     }
 
-    const getNextAction = (phase: number, status: string) => {
-        if (status === 'production') {
-            return {
-                message: '現在、制作チームが作業を進めています。完了までしばらくお待ちください。',
-                link: null,
-                label: null,
-                variant: 'info'
-            }
-        }
-        if (status === 'completed') {
-            return {
-                message: 'プロジェクトは完了しました。',
-                link: null,
-                label: null,
-                variant: 'success'
-            }
-        }
-
-        // Status is 'review' (Client needs to act)
-        switch (phase) {
-            case 2: // Hearing
-                return {
-                    message: '要対応：ヒアリングシートの記入をお願いします。',
-                    link: 'hearing',
-                    label: 'ヒアリングシートへ',
-                    variant: 'warning'
-                }
-            case 3: // Scenario
-                return {
-                    message: '要対応：提案されたシナリオの確認と選択をお願いします。',
-                    link: 'scenario',
-                    label: 'シナリオ確認へ',
-                    variant: 'warning'
-                }
-            case 4: // Text Storyboard
-                return {
-                    message: '要対応：字コンテの確認をお願いします。',
-                    link: 'workspace',
-                    label: '字コンテ確認へ',
-                    variant: 'warning'
-                }
-            default:
-                return {
-                    message: '要対応：内容の確認をお願いします。',
-                    link: 'overview',
-                    label: '確認する',
-                    variant: 'warning'
-                }
-        }
-    }
-
-    const nextAction = getNextAction(MOCK_PROJECT.current_phase, MOCK_PROJECT.status)
+    const currentStep = STEPS.find(s => s.id === MOCK_PROJECT.current_phase)
 
     return (
         <AppLayout>
@@ -110,58 +63,20 @@ export default function ProjectDetailPage() {
                 backHref="/"
             />
 
-            {/* Next Action Banner */}
-            <div className={`rounded-xl border p-5 mb-8 flex items-center justify-between transition-all duration-300 ${nextAction.variant === 'warning' ? 'bg-rose-500/5 border-rose-500/10' :
-                nextAction.variant === 'info' ? 'bg-indigo-500/5 border-indigo-500/10' :
-                    'bg-emerald-500/5 border-emerald-500/10'
-                }`}>
-
-                <div className="flex items-center gap-4">
-                    <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${nextAction.variant === 'warning' ? 'bg-rose-500/10 text-rose-500' :
-                        nextAction.variant === 'info' ? 'bg-indigo-500/10 text-indigo-500' :
-                            'bg-emerald-500/10 text-emerald-500'
-                        }`}>
-                        {nextAction.variant === 'warning' && <FileEdit className="h-5 w-5" />}
-                        {nextAction.variant === 'info' && <Clock className="h-5 w-5" />}
-                        {nextAction.variant === 'success' && <CheckCircle2 className="h-5 w-5" />}
-                    </div>
-
-                    <div>
-                        <div className={`text-xs font-bold tracking-wider uppercase mb-1 ${nextAction.variant === 'warning' ? 'text-rose-500/80' :
-                            nextAction.variant === 'info' ? 'text-indigo-500/80' :
-                                'text-emerald-500/80'
-                            }`}>
-                            {nextAction.variant === 'warning' ? 'Next Action' :
-                                nextAction.variant === 'info' ? 'Status' : 'Completed'}
-                        </div>
-                        <p className="text-base font-medium text-foreground">
-                            {nextAction.message.replace('要対応：', '')}
-                        </p>
-                    </div>
-                </div>
-
-                {nextAction.link && (
-                    <Button
-                        onClick={() => setActiveTab(nextAction.link!)}
-                        className={`
-                            font-medium transition-all shadow-sm border bg-transparent
-                            ${nextAction.variant === 'warning'
-                                ? 'text-rose-500 border-rose-500/30 hover:bg-rose-500/10 hover:border-rose-500/50'
-                                : ''}
-                            ${nextAction.variant === 'info'
-                                ? 'text-indigo-500 border-indigo-500/30 hover:bg-indigo-500/10 hover:border-indigo-500/50'
-                                : ''}
-                        `}
-                    >
-                        {nextAction.label}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                )}
-            </div>
-
             <Card className="bg-card/50 border-border backdrop-blur-sm mb-6">
-                <CardHeader>
-                    <CardTitle>進捗状況</CardTitle>
+                <CardHeader className="pb-2">
+                    <div className="flex items-center justify-between">
+                        <CardTitle className="flex items-center gap-2 text-lg">
+                            <Activity className="h-5 w-5 text-indigo-500" />
+                            進捗状況
+                        </CardTitle>
+                        {currentStep && (
+                            <Badge variant="secondary" className="px-3 py-1 bg-indigo-500/10 text-indigo-600 hover:bg-indigo-500/20 border-indigo-200">
+                                <span className="text-xs text-muted-foreground mr-2">現在のフェーズ:</span>
+                                <span className="font-bold">{currentStep.label}</span>
+                            </Badge>
+                        )}
+                    </div>
                 </CardHeader>
                 <CardContent>
                     <div className="mt-2">
