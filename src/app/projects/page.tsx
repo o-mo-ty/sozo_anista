@@ -22,40 +22,14 @@ type Project = {
     updated_at: string
 }
 
-// Mock Data
-const MOCK_PROJECTS: Project[] = [
-    {
-        id: '1',
-        title: 'Project Alpha',
-        client_name: 'Client A',
-        status: 'production',
-        current_phase: 4,
-        updated_at: new Date().toISOString(),
-    },
-    {
-        id: '2',
-        title: 'Project Beta',
-        client_name: 'Client B',
-        status: 'review',
-        current_phase: 6,
-        updated_at: new Date(Date.now() - 86400000).toISOString(),
-    },
-    {
-        id: '3',
-        title: 'Project Gamma',
-        client_name: 'Client C',
-        status: 'completed',
-        current_phase: 7,
-        updated_at: new Date(Date.now() - 172800000).toISOString(),
-    },
-]
+
 
 function ProjectsContent() {
     const router = useRouter()
     const searchParams = useSearchParams()
     const initialFilter = searchParams.get('filter')
 
-    const [projects, setProjects] = useState<Project[]>(MOCK_PROJECTS)
+    const [projects, setProjects] = useState<Project[]>([])
     const [isLoading, setIsLoading] = useState(false)
     const [searchQuery, setSearchQuery] = useState('')
     const [isSearchOpen, setIsSearchOpen] = useState(false)
@@ -74,23 +48,27 @@ function ProjectsContent() {
         }
     }, [searchParams])
 
-    // const supabase = createClient()
+    const supabase = createClient()
 
-    // useEffect(() => {
-    //     const fetchProjects = async () => {
-    //         setIsLoading(true)
-    //         const { data, error } = await supabase
-    //             .from('projects')
-    //             .select('*')
-    //             .order('updated_at', { ascending: false })
+    useEffect(() => {
+        const fetchProjects = async () => {
+            setIsLoading(true)
+            const { data, error } = await supabase
+                .from('projects')
+                .select('*')
+                .order('updated_at', { ascending: false })
 
-    //         if (data) {
-    //             setProjects(data)
-    //         }
-    //         setIsLoading(false)
-    //     }
-    //     fetchProjects()
-    // }, [])
+            if (data) {
+                // @ts-ignore
+                setProjects(data)
+            }
+            if (error) {
+                console.error('Error fetching projects:', error)
+            }
+            setIsLoading(false)
+        }
+        fetchProjects()
+    }, [])
 
     const filteredProjects = projects.filter(project => {
         const matchesSearch = project.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -112,8 +90,8 @@ function ProjectsContent() {
             'Hearing',
             'Scenario',
             'Text Storyboard',
-            'Video Storyboard',
-            'Rough Video',
+            'Storyboard & Character Design',
+            'Video Rough Production',
             'Delivery'
         ]
         // Adjust for 1-based index if necessary, assuming phase stored as 1-7
@@ -128,8 +106,8 @@ function ProjectsContent() {
             'ヒアリング',
             'シナリオ',
             '字コンテ',
-            '絵コンテ', // Assuming Video Storyboard maps to 絵コンテ or similar
-            'ラフ動画',
+            '絵コンテ&キャラクターデザイン',
+            'ビデオラフ制作',
             '納品'
         ]
         const index = phase - 1

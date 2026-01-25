@@ -14,20 +14,21 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import { ScenarioTab } from '@/components/project/scenario-tab'
-import { WorkspaceTab } from '@/components/project/workspace-tab'
+import { StoryboardTab } from '@/components/project/storyboard-tab'
 import { HearingTab } from '@/components/project/hearing-tab'
 import { ProjectProgressStepper, STEPS } from '@/components/project/project-progress-stepper'
 import { PageHeader } from '@/components/page-header'
 import { ScheduleTab } from '@/components/project/schedule-tab'
 import { LinksTab } from '@/components/project/links-tab'
+import { VideoTab } from '@/components/project/video-tab'
 
 // Mock data for development
 const MOCK_PROJECT = {
     id: '1',
-    title: 'Project Alpha',
+    title: '株式会社 ○○ エナジードリンクのPRアニメ動画制作',
     client_name: 'Client A',
     status: 'review', // 'production', 'review', 'completed'
-    current_phase: 2, // 1: Initial, 2: Hearing, 3: Scenario, 4: Text Storyboard, 5: Video Storyboard, 6: Production, 7: Final Review, 8: Completed
+    current_phase: 2, // 1: Initial, 2: Hearing, 3: Scenario, 4: Text Storyboard, 5: Storyboard & Character Design, 6: Production, 7: Final Review, 8: Completed
     description: '新しいエナジードリンクの15秒アニメCM。',
     updated_at: '2023-10-26T10:00:00Z',
 }
@@ -70,12 +71,7 @@ export default function ProjectDetailPage() {
                             <Activity className="h-5 w-5 text-indigo-500" />
                             進捗状況
                         </CardTitle>
-                        {currentStep && (
-                            <Badge variant="secondary" className="px-3 py-1 bg-indigo-500/10 text-indigo-600 hover:bg-indigo-500/20 border-indigo-200">
-                                <span className="text-xs text-muted-foreground mr-2">現在のフェーズ:</span>
-                                <span className="font-bold">{currentStep.label}</span>
-                            </Badge>
-                        )}
+
                     </div>
                 </CardHeader>
                 <CardContent>
@@ -91,6 +87,10 @@ export default function ProjectDetailPage() {
                         <LayoutGrid className="mr-2 h-4 w-4" />
                         概要
                     </TabsTrigger>
+                    <TabsTrigger value="schedule" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        スケジュール
+                    </TabsTrigger>
                     <TabsTrigger value="hearing" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
                         <CheckCircle2 className="mr-2 h-4 w-4" />
                         ヒアリング
@@ -99,13 +99,13 @@ export default function ProjectDetailPage() {
                         <FileText className="mr-2 h-4 w-4" />
                         シナリオ
                     </TabsTrigger>
-                    <TabsTrigger value="workspace" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
+                    <TabsTrigger value="storyboard" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
                         <Film className="mr-2 h-4 w-4" />
-                        ワークスペース
+                        ストーリーボード
                     </TabsTrigger>
-                    <TabsTrigger value="schedule" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
-                        <Calendar className="mr-2 h-4 w-4" />
-                        スケジュール
+                    <TabsTrigger value="video" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
+                        <Film className="mr-2 h-4 w-4" />
+                        ラフビデオ
                     </TabsTrigger>
                     <TabsTrigger value="links" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm">
                         <LinkIcon className="mr-2 h-4 w-4" />
@@ -146,6 +146,10 @@ export default function ProjectDetailPage() {
                     </div>
                 </TabsContent>
 
+                <TabsContent value="schedule">
+                    <ScheduleTab projectId={MOCK_PROJECT.id} />
+                </TabsContent>
+
                 <TabsContent value="hearing">
                     <HearingTab projectId={MOCK_PROJECT.id} />
                 </TabsContent>
@@ -154,13 +158,15 @@ export default function ProjectDetailPage() {
                     <ScenarioTab projectId={MOCK_PROJECT.id} />
                 </TabsContent>
 
-                <TabsContent value="workspace">
-                    <WorkspaceTab projectId={MOCK_PROJECT.id} />
+                <TabsContent value="storyboard">
+                    <StoryboardTab projectId={MOCK_PROJECT.id} />
                 </TabsContent>
 
-                <TabsContent value="schedule">
-                    <ScheduleTab projectId={MOCK_PROJECT.id} />
+                <TabsContent value="video">
+                    <VideoTab projectId={MOCK_PROJECT.id} />
                 </TabsContent>
+
+
 
                 <TabsContent value="links">
                     <LinksTab projectId={MOCK_PROJECT.id} />

@@ -8,18 +8,35 @@ import { Sparkles, ArrowRight, Mail, ArrowLeft, Loader2, CheckCircle2 } from 'lu
 import Link from 'next/link'
 import { Logo } from '@/components/logo'
 
+import { createClient } from '@/utils/supabase/client'
+import { useRouter } from 'next/navigation'
+
 export default function LoginPage() {
+    const router = useRouter()
     const [step, setStep] = useState<'email' | 'otp'>('email')
     const [email, setEmail] = useState('')
     const [otp, setOtp] = useState(['', '', '', '', '', ''])
     const [isLoading, setIsLoading] = useState(false)
+    const supabase = createClient()
 
     const handleEmailSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         if (!email) return
         setIsLoading(true)
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1000))
+
+        const { error } = await supabase.auth.signInWithOtp({
+            email,
+            options: {
+                shouldCreateUser: true, // This enables registration if user doesn't exist
+            }
+        })
+
+        if (error) {
+            alert('エラーが発生しました: ' + error.message)
+            setIsLoading(false)
+            return
+        }
+
         setIsLoading(false)
         setStep('otp')
     }
@@ -67,10 +84,22 @@ export default function LoginPage() {
         e.preventDefault()
         if (otp.some(d => !d)) return
         setIsLoading(true)
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 1500))
-        // Redirect would happen here
-        window.location.href = '/projects'
+
+        const token = otp.join('')
+        const { data, error } = await supabase.auth.verifyOtp({
+            email,
+            token,
+            type: 'email',
+        })
+
+        if (error) {
+            alert('ログインに失敗しました: ' + error.message)
+            setIsLoading(false)
+            return
+        }
+
+        // Redirect to dashboard
+        router.push('/projects')
     }
 
     return (

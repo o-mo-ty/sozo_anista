@@ -28,66 +28,21 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 
+import { createClient } from '@/utils/supabase/client'
+import { useEffect } from 'react'
+
 type User = {
     id: string
     name: string
-    email: string
+    email: string // Email is strictly private in Supabase Auth, might be missing in public profile
     role: 'pm' | 'creator' | 'client'
     avatar?: string
     company: string
 }
 
-// Mock Data
-const MOCK_USERS: User[] = [
-    {
-        id: '1',
-        name: '田中 太郎',
-        email: 'tanaka@sozo-anime.com',
-        role: 'pm',
-        avatar: '/avatars/01.png',
-        company: 'SOZO Anime',
-    },
-    {
-        id: '2',
-        name: '山田 花子',
-        email: 'yamada@client-a.com',
-        role: 'client',
-        avatar: '/avatars/02.png',
-        company: '株式会社クライアントA',
-    },
-    {
-        id: '3',
-        name: '佐藤 次郎',
-        email: 'sato@sozo-anime.com',
-        role: 'creator',
-        company: 'SOZO Anime',
-    },
-    {
-        id: '4',
-        name: '鈴木 一郎',
-        email: 'suzuki@client-b.com',
-        role: 'client',
-        company: '株式会社クライアントB',
-    },
-    {
-        id: '5',
-        name: '高橋 美咲',
-        email: 'takahashi@sozo-anime.com',
-        role: 'pm',
-        avatar: '/avatars/03.png',
-        company: 'SOZO Anime',
-    },
-    {
-        id: '6',
-        name: 'カルボネロ ニキ',
-        email: 'carbonero.niki@example.com',
-        role: 'client',
-        company: 'Global Tech Industries',
-    },
-]
-
 export default function UsersPage() {
-    const [users, setUsers] = useState<User[]>(MOCK_USERS)
+    const [users, setUsers] = useState<User[]>([])
+    const [isLoading, setIsLoading] = useState(false)
     const [searchQuery, setSearchQuery] = useState('')
     const [isSearchOpen, setIsSearchOpen] = useState(false)
     const [isFilterOpen, setIsFilterOpen] = useState(false)
@@ -104,6 +59,35 @@ export default function UsersPage() {
         role: 'client',
         company: ''
     })
+
+    const supabase = createClient()
+
+    useEffect(() => {
+        const fetchUsers = async () => {
+            setIsLoading(true)
+            const { data, error } = await supabase
+                .from('profiles')
+                .select('*')
+                .order('created_at', { ascending: false })
+
+            if (data) {
+                const mappedUsers: User[] = data.map((profile: any) => ({
+                    id: profile.id,
+                    name: profile.display_name || 'No Name',
+                    email: profile.email || 'hidden@example.com', // Profile doesn't have email column yet
+                    role: profile.role || 'client',
+                    company: profile.company_name || '-',
+                    avatar: ''
+                }))
+                setUsers(mappedUsers)
+            }
+            if (error) {
+                console.error('Error fetching profiles:', error)
+            }
+            setIsLoading(false)
+        }
+        fetchUsers()
+    }, [])
 
     const filteredUsers = users.filter(user => {
         const matchesSearch = user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||

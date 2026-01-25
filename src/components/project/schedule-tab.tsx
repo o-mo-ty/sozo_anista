@@ -8,7 +8,7 @@ interface ScheduleTabProps {
 }
 
 export function ScheduleTab({ projectId }: ScheduleTabProps) {
-    const editableUrl = "https://docs.google.com/spreadsheets/d/1UvgjFYMh6PyHNvDR5u77G1LaY6LZ0O8614KRI833baw/edit?usp=sharing"
+    const editableUrl = "https://docs.google.com/spreadsheets/d/1uO8MVOz9-YOmW_dJeIDh_0bT0nMmQ0yW6A8vPvUcL3M/edit?gid=0#gid=0"
     const readOnlyUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe9GksC7_FQOVR7FPETHGv69-pofM6jtKkyEMD5KH9oxOB0ts334Gwd0QhWd1etQe4zqX3ZdejLxak/pubhtml?gid=0&single=true&widget=true&headers=false"
 
     return (

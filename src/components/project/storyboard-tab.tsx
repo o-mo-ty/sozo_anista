@@ -109,11 +109,11 @@ const DraggableRow = ({ row, onInsert }: { row: Row<Scene>, onInsert: () => void
     )
 }
 
-interface WorkspaceTabProps {
+interface StoryboardTabProps {
     projectId: string
 }
 
-export function WorkspaceTab({ projectId }: WorkspaceTabProps) {
+export function StoryboardTab({ projectId }: StoryboardTabProps) {
     const [data, setData] = useState<Scene[]>([])
     const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false)
     const [isSaving, setIsSaving] = useState(false)
