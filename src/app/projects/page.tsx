@@ -84,48 +84,7 @@ function ProjectsContent() {
         return matchesSearch && matchesFilter
     })
 
-    const getPhaseLabel = (phase: number) => {
-        const phases = [
-            'Project Launch',
-            'Hearing',
-            'Scenario',
-            'Text Storyboard',
-            'Storyboard & Character Design',
-            'Video Rough Production',
-            'Delivery'
-        ]
-        // Adjust for 1-based index if necessary, assuming phase stored as 1-7
-        const index = phase - 1
-        return phases[index] ? `Step ${phase}: ${phases[index]}` : `Step ${phase}`
-    }
 
-    // Japanese Phase Labels for display
-    const getPhaseLabelJa = (phase: number) => {
-        const phases = [
-            'プロジェクト立ち上げ',
-            'ヒアリング',
-            'シナリオ',
-            '字コンテ',
-            '絵コンテ&キャラクターデザイン',
-            'ビデオラフ制作',
-            '納品'
-        ]
-        const index = phase - 1
-        return phases[index] ? `Step ${phase}: ${phases[index]}` : `Step ${phase}`
-    }
-
-    const getStatusBadge = (status: string) => {
-        switch (status) {
-            case 'completed':
-                return <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 hover:bg-emerald-500/20">完了</Badge>
-            case 'review':
-                return <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 hover:bg-amber-500/20">クライアント様確認中</Badge>
-            case 'production':
-                return <Badge className="bg-indigo-500/10 text-indigo-600 border-indigo-500/20 hover:bg-indigo-500/20">制作チーム対応中</Badge>
-            default:
-                return <Badge variant="outline" className="text-muted-foreground border-border">準備中</Badge>
-        }
-    }
 
     return (
         <AppLayout>
@@ -251,21 +210,19 @@ function ProjectsContent() {
                                     <TableRow className="border-none hover:bg-transparent">
                                         <TableHead className="text-muted-foreground font-medium pl-6 h-12">プロジェクト名</TableHead>
                                         <TableHead className="text-muted-foreground font-medium h-12">クライアント</TableHead>
-                                        <TableHead className="text-muted-foreground font-medium h-12">ステータス</TableHead>
-                                        <TableHead className="text-muted-foreground font-medium h-12">現在のフェーズ</TableHead>
                                         <TableHead className="text-muted-foreground font-medium h-12">最終更新</TableHead>
                                     </TableRow>
                                 </TableHeader>
                                 <TableBody>
                                     {isLoading ? (
                                         <TableRow>
-                                            <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
+                                            <TableCell colSpan={3} className="h-32 text-center text-muted-foreground">
                                                 読み込み中...
                                             </TableCell>
                                         </TableRow>
                                     ) : filteredProjects.length === 0 ? (
                                         <TableRow>
-                                            <TableCell colSpan={5} className="h-32 text-center text-muted-foreground">
+                                            <TableCell colSpan={3} className="h-32 text-center text-muted-foreground">
                                                 プロジェクトが見つかりません
                                             </TableCell>
                                         </TableRow>
@@ -285,10 +242,6 @@ function ProjectsContent() {
                                                     </div>
                                                 </TableCell>
                                                 <TableCell className="text-muted-foreground">{project.client_name}</TableCell>
-                                                <TableCell>{getStatusBadge(project.status)}</TableCell>
-                                                <TableCell className="text-muted-foreground text-sm">
-                                                    {getPhaseLabelJa(project.current_phase)}
-                                                </TableCell>
                                                 <TableCell className="text-muted-foreground text-sm">
                                                     {new Date(project.updated_at).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}
                                                 </TableCell>
